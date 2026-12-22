@@ -34,6 +34,8 @@ The parentheses in `(shop)` and `(auth)` group pages without changing their addr
 
 **One scene, four outputs.** `buildScene()` turns a design into outlines in millimetres. The live preview, proof, print PNG and print PDF are all drawn from that list, so what is approved is what prints. `tests/unit/print.test.ts` renders the PDF back to pixels and compares it with the PNG.
 
+**The design studio** (`src/components/studio`) keeps its logic in `hooks/` and its screen in `canvas/`, `panels/` and `fields/`. `use-editor.ts` holds the artwork, `use-canvas-input.ts` handles dragging and keys, and `use-studio-actions.ts` does everything that calls the server.
+
 **The approval gate** is enforced three times: in the interface, in the API, and by database triggers. An order cannot enter production, and a print file cannot be recorded, without an approved proof.
 
 **Print files** are `PW-1001/v2/PW-1001_race-bibs_2026-12-22_row-0001-101.pdf`: one folder per order and version, then OrderID_ProductType_Date_Output. PDFs carry trim and bleed boxes, crop marks and a `CutContour` spot colour for the cutter.

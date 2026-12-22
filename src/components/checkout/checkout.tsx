@@ -6,7 +6,8 @@ import { money, priceFor, validateConfig } from "@/core/orders/pricing";
 import type { Product } from "@/core/types";
 import { api, ApiError } from "@/lib/api-client";
 import { SHAPE_NAME } from "@/components/studio/configurator";
-import { draftKey, type Draft } from "@/components/studio/studio";
+import { draftKey } from "@/components/studio/draft";
+import type { Draft } from "@/components/studio/types";
 
 interface Me {
   full_name: string;
