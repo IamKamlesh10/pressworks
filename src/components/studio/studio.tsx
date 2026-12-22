@@ -29,7 +29,7 @@ export function Studio(props: StudioProps) {
       <ArtworkView {...panel} />
       <aside className="flex min-w-0 flex-col border-line bg-sheet lg:border-l">
         {revise?.note && (
-          <div className="border-b border-line bg-white p-4">
+          <div className="border-b border-line bg-raised p-4">
             <p className="text-sm font-semibold">Changes requested</p>
             <p>{revise.note}</p>
           </div>

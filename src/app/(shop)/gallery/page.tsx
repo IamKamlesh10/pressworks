@@ -29,7 +29,7 @@ export default async function Gallery({
               key={d?.id ?? "all"}
               scroll={false}
               aria-current={on ? "page" : undefined}
-              className={`btn btn-sm ${on ? "border-accent bg-accent text-white" : ""}`}
+              className={`btn btn-sm ${on ? "border-fill bg-fill text-white" : ""}`}
               href={d ? `/gallery?family=${d.slug}` : "/gallery"}
             >
               {d?.name ?? "Everything"}

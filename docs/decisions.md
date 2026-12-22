@@ -15,3 +15,4 @@
 | Xero lines | Exported as line totals, because Xero rounds unit price × quantity itself and can drift by a penny |
 | Artwork at the wrong proportions | Centred, never stretched or cropped, with a warning on the proof |
 | Look and feel | Space Grotesk, Inter, Instrument Serif and JetBrains Mono on cream with one green, in keeping with the Digital Heroes site. Colours are named once in `globals.css`; red is only used for errors and print limits |
+| Dark theme | A header switch, remembered in a cookie so the server draws the right theme first time. Artwork and print files keep their own colours |

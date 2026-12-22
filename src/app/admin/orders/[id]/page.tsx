@@ -118,7 +118,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                   {shown.status === "approved" && ", approved"}
                 </h2>
                 {shown.notes.map((n) => (
-                  <p key={n} className="mt-3 border-l-4 border-notice bg-white p-3">
+                  <p key={n} className="mt-3 border-l-4 border-notice bg-raised p-3">
                     {n}
                   </p>
                 ))}

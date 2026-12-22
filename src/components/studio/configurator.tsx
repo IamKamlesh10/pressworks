@@ -39,8 +39,8 @@ export function ConfigFields({
   const round = c.shape === "ellipse",
     portrait = c.heightMm > c.widthMm;
   const choice = "min-h-11 rounded-sm border px-3 py-1.5 text-sm font-semibold";
-  const on = "border-accent bg-accent text-white",
-    off = "border-edge bg-white hover:border-accent";
+  const on = "border-fill bg-fill text-white",
+    off = "border-edge bg-raised hover:border-accent";
   return (
     <div className="grid gap-5">
       <fieldset>
@@ -206,7 +206,7 @@ export function PriceBox({
   const errors = validateConfig(p.spec, c);
   if (errors.length)
     return (
-      <div role="alert" className="border-l-4 border-danger bg-white p-4">
+      <div role="alert" className="border-l-4 border-danger bg-raised p-4">
         <p className="font-semibold">This cannot be priced yet</p>
         <ul className="text-sm">
           {errors.map((e) => (

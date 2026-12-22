@@ -16,11 +16,36 @@
   --color-notice: #cd8a4b;
   --color-notice-dark: #8f5a24;
   --color-chart: #3f6b54;
+  --color-raised: #ffffff;
+  /* Fills that carry white text, and the print limit on artwork: the same in both themes. */
+  --color-fill: #3f6b54;
+  --color-fill-dark: #30543f;
+  --color-copper: #8f5a24;
+  --color-limit: #d8442f;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-head: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --radius-sm: 8px;
+}
+/* Dark theme: the same names, new values. Artwork keeps its own colours. */
+:root.dark {
+  color-scheme: dark;
+  --color-base: #0a0a1a;
+  --color-sheet: #141e19;
+  --color-raised: #1b2821;
+  --color-ink: #f1f5f2;
+  --color-muted: #b3bdb6;
+  --color-line: #2c3b33;
+  --color-accent: #86b696;
+  --color-accent-dark: #a9d0b5;
+  --color-tint: #1c2a23;
+  --color-edge: #74877b;
+  --color-good: #86b696;
+  --color-warn: #eab765;
+  --color-danger: #ff9c8f;
+  --color-notice-dark: #e8b98a;
+  --color-chart: #6fa37a;
 }
 @layer base {
   html {
@@ -63,7 +88,7 @@
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-accent);
+    background: var(--color-fill);
     color: white;
   }
 }
@@ -79,7 +104,7 @@
     font-size: 0.95rem;
     font-weight: 600;
     border-radius: 999px;
-    border: 1px solid rgb(63 107 84 / 0.35);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
     background: var(--color-sheet);
     color: var(--color-ink);
     text-align: center;
@@ -96,13 +121,13 @@
     opacity: 0.5;
   }
   .btn-primary {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    background: var(--color-fill);
+    border-color: var(--color-fill);
     color: white;
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--color-accent-dark);
-    border-color: var(--color-accent-dark);
+    background: var(--color-fill-dark);
+    border-color: var(--color-fill-dark);
     color: white;
   }
   .btn-sm {
@@ -115,7 +140,7 @@
     width: 100%;
     min-height: 44px;
     padding: 0.5rem 0.7rem;
-    background: white;
+    background: var(--color-raised);
     border: 1px solid var(--color-edge);
     border-radius: 10px;
     font-size: 1rem;
@@ -133,6 +158,9 @@
     background: var(--color-sheet);
     border: 1px solid var(--color-line);
     border-radius: 16px;
+  }
+  .drift {
+    scrollbar-width: none;
   }
   .eyebrow {
     font-family: var(--font-mono);

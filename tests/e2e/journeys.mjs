@@ -25,6 +25,58 @@ const shot = (p, n, full = false) =>
   SHOTS && p.screenshot({ path: `${SHOTS}/${n}.png`, fullPage: full });
 const fits = (p) => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 
+const looks = async () => {
+  const p = await open(),
+    row = p.getByRole("region", { name: "Sample jobs" }),
+    at = () => row.evaluate((e) => e.scrollLeft),
+    moved = async (ms = 1000) => {
+      const from = await at();
+      await p.waitForTimeout(ms);
+      return (await at()) - from;
+    };
+  await p.goto(BASE);
+  await row.scrollIntoViewIfNeeded();
+  await p.waitForTimeout(500);
+  const drift = await moved();
+  check("sample jobs drift slowly", drift > 10 && drift < 50, String(drift));
+  await row.hover();
+  await p.waitForTimeout(100);
+  check("the row waits while pointed at", (await moved()) === 0);
+  await p.mouse.move(5, 5);
+  check("and carries on afterwards", (await moved()) > 5);
+  await p.getByRole("button", { name: "Pause" }).click();
+  await p.mouse.move(5, 5);
+  check("the pause button stops it", (await moved()) === 0);
+  await row.evaluate((e) => (e.scrollLeft = e.firstElementChild.offsetWidth - 8));
+  await p.getByRole("button", { name: "Play" }).click();
+  await p.mouse.move(5, 5);
+  await p.waitForTimeout(900);
+  check("the row loops round without an end", (await at()) < 200, String(await at()));
+
+  const page = () => p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  const light = await page();
+  await p.getByRole("button", { name: "Dark theme" }).click();
+  const dark = await page();
+  await shot(p, "home-dark", true);
+  const html = await (await p.context().request.get(BASE)).text();
+  await p.goto(`${BASE}/gallery`);
+  check(
+    "dark theme applies, and the server remembers it",
+    dark !== light && (await page()) === dark && /<html[^>]*class="[^"]*\bdark\b/.test(html),
+  );
+  await p.getByRole("button", { name: "Dark theme" }).click();
+  await p.reload();
+  check("and switches back to light", (await page()) === light);
+
+  const still = await open({ reducedMotion: "reduce" });
+  await still.goto(BASE);
+  const quiet = still.getByRole("region", { name: "Sample jobs" });
+  await still.waitForTimeout(1200);
+  check(
+    "no movement for people who ask for less",
+    (await quiet.evaluate((e) => e.scrollLeft)) === 0,
+  );
+};
 const desktop = async () => {
   const p = await open(),
     email = `browser-${run}@example.com`;
@@ -244,12 +296,14 @@ const console_ = async () => {
   await p.getByText("Saved.").waitFor();
   check("staff edit a product", true);
 };
-const results = await Promise.allSettled([desktop(), bibs(), mobile(), console_()]);
+const results = await Promise.allSettled([desktop(), bibs(), mobile(), console_(), looks()]);
 results.forEach(
   (r, i) =>
     r.status === "rejected" &&
     check(
-      ["customer journey", "CSV journey", "mobile", "production console"][i],
+      ["customer journey", "CSV journey", "mobile", "production console", "theme and moving row"][
+        i
+      ],
       false,
       r.reason.message.split("\n").slice(0, 6).join(" | "),
     ),

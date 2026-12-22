@@ -25,7 +25,7 @@ export function Handles({
         width={e.w}
         height={e.h}
         fill="transparent"
-        stroke={on ? "#0b5fff" : bad ? "var(--color-danger)" : "none"}
+        stroke={on ? "#0b5fff" : bad ? "var(--color-limit)" : "none"}
         strokeWidth={unit * (on ? 0.35 : 0.3)}
         style={{ cursor: "move", touchAction: "none" }}
         onPointerDown={(ev) => begin(ev, "move", e)}

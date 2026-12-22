@@ -40,7 +40,7 @@ export function UploadPanel({ props, editor, actions }: PanelProps) {
         />
       </label>
       {preview?.notes.map((n) => (
-        <p key={n} className="border-l-4 border-notice bg-white p-3 text-sm">
+        <p key={n} className="border-l-4 border-notice bg-raised p-3 text-sm">
           {n}
         </p>
       ))}

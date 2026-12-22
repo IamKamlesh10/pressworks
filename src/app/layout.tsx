@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { cookies } from "next/headers";
 import { SiteFooter, SiteHeader } from "@/components/layout/site";
 import "./globals.css";
 
@@ -62,13 +63,17 @@ export const metadata: Metadata = {
   description:
     "Set a size, design it in your browser, approve the proof. Six print workshops under one roof, priced instantly.",
 };
-export const viewport: Viewport = { themeColor: "#f5f0e8" };
+const isDark = async () => (await cookies()).get("theme")?.value === "dark";
+export const generateViewport = async (): Promise<Viewport> => ({
+  themeColor: (await isDark()) ? "#0a0a1a" : "#f5f0e8",
+});
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const dark = await isDark();
   return (
     <html
       lang="en-GB"
-      className={`${grotesk.variable} ${inter.variable} ${instrument.variable} ${jetbrains.variable}`}
+      className={`${grotesk.variable} ${inter.variable} ${instrument.variable} ${jetbrains.variable} ${dark ? "dark" : ""}`}
     >
       <body className="flex min-h-dvh flex-col">
         <a
@@ -77,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader dark={dark} />
         <main id="main" className="flex-1">
           {children}
         </main>

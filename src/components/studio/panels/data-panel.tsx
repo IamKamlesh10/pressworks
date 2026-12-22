@@ -57,7 +57,7 @@ export function DataPanel({ props, editor, actions }: PanelProps) {
         </div>
       )}
       {csvErrors.length > 0 && (
-        <div role="alert" className="border-l-4 border-danger bg-white p-3">
+        <div role="alert" className="border-l-4 border-danger bg-raised p-3">
           <p className="font-semibold">Fix these and upload again</p>
           <ul className="text-sm">
             {csvErrors.slice(0, 10).map((e) => (

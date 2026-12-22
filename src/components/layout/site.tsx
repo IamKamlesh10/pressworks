@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { currentUser } from "@/server/platform/auth";
 import { SignOut } from "@/components/ui/actions";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
-export async function SiteHeader() {
+export async function SiteHeader({ dark }: { dark: boolean }) {
   const user = await currentUser();
   const item = "whitespace-nowrap py-2.5 font-head font-medium hover:text-accent";
   return (
     <header className="border-b border-line">
-      <div className="wrap flex flex-wrap items-center gap-x-6 sm:py-3">
+      <div className="wrap flex flex-wrap items-center gap-x-4 sm:gap-x-6 sm:py-3">
         <Link
           href="/"
           className="mr-auto flex items-center gap-2.5 py-3 font-head text-xl font-bold tracking-tight"
@@ -36,6 +37,7 @@ export async function SiteHeader() {
             </Link>
           )}
         </nav>
+        <ThemeToggle initial={dark} />
         {user ? (
           <SignOut />
         ) : (

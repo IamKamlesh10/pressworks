@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Drift } from "@/components/ui/drift";
 import { TemplateArt } from "@/components/ui/template-art";
 import { Calculator } from "@/components/studio/configurator";
 import { getCatalogue } from "@/server/services/catalogue";
@@ -40,7 +41,7 @@ export default async function Home() {
               <li key={d.id} className="panel overflow-hidden">
                 <Link
                   href={`/products/${d.slug}`}
-                  className="tile flex h-full flex-col transition-colors hover:bg-white"
+                  className="tile flex h-full flex-col transition-colors hover:bg-raised"
                 >
                   <div className="grid h-60 place-items-center p-10">
                     {t && <TemplateArt t={t} className="max-h-40 w-auto max-w-full" />}
@@ -93,19 +94,19 @@ export default async function Home() {
             See the whole gallery
           </Link>
         </div>
-        <ul className="flex snap-x gap-5 overflow-x-auto pb-6">
+        <Drift label="Sample jobs">
           {templates
             .filter((t) => t.inGallery)
             .slice(0, 9)
             .map((t) => (
               <li
                 key={t.id}
-                className="tile grid h-64 w-72 shrink-0 snap-start place-items-center rounded-2xl bg-tint p-9"
+                className="tile grid h-64 w-72 shrink-0 place-items-center rounded-2xl bg-tint p-9"
               >
                 <TemplateArt t={t} className="max-h-44 w-auto max-w-full" />
               </li>
             ))}
-        </ul>
+        </Drift>
       </section>
     </>
   );

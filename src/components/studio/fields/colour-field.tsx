@@ -22,7 +22,7 @@ export function ColourField({
           <button
             type="button"
             aria-pressed={!value}
-            className={`btn btn-sm ${!value ? "border-accent bg-accent text-white" : ""}`}
+            className={`btn btn-sm ${!value ? "border-fill bg-fill text-white" : ""}`}
             onClick={() => onChange(null)}
           >
             {none}
@@ -43,7 +43,7 @@ export function ColourField({
           <input
             type="color"
             aria-label={`${label}: any colour`}
-            className="h-9 w-12 rounded-sm border border-edge bg-white p-0.5"
+            className="h-9 w-12 rounded-sm border border-edge bg-raised p-0.5"
             value={value ?? "#ffffff"}
             onChange={(e) => onChange(e.target.value)}
           />

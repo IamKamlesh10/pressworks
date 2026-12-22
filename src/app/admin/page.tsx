@@ -82,7 +82,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Q> 
               <Link
                 aria-current={stage === s ? "true" : undefined}
                 href={link({ stage: stage === s ? undefined : s })}
-                className={`panel block p-3 sm:p-4 ${stage === s ? "border-accent bg-accent text-white" : "hover:border-accent"}`}
+                className={`panel block p-3 sm:p-4 ${stage === s ? "border-fill bg-fill text-white" : "hover:border-accent"}`}
               >
                 <span className="block font-head text-3xl font-bold tabular-nums">{n}</span>
                 <span className="text-sm">{STAGE_NAME[s]}</span>
@@ -173,7 +173,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Q> 
               {orders.map((o) => {
                 const p = [...o.proofs].sort((a, b) => b.version - a.version)[0];
                 return (
-                  <tr key={o.id} className="border-t border-line align-top hover:bg-white">
+                  <tr key={o.id} className="border-t border-line align-top hover:bg-raised">
                     <td className="px-4 py-3">
                       <Link className="link font-semibold" href={`/admin/orders/${o.id}`}>
                         {o.number}

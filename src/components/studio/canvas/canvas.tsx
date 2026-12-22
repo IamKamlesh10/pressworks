@@ -95,7 +95,7 @@ export function Canvas({
         <path
           d={safe}
           fill="none"
-          stroke="var(--color-danger)"
+          stroke="var(--color-limit)"
           strokeWidth={unit * 0.2}
           strokeDasharray={`${unit} ${unit}`}
           pointerEvents="none"
