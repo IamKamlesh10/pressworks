@@ -3,6 +3,8 @@
 A web-to-print platform for a print house with six divisions, built from the Digital Heroes PRD (Level 2).
 Customers set a size, see the price, design in the browser, approve a proof and pay. Staff run every job from quote to completed and download print-ready files.
 
+**Live site:** https://pressworks-brown.vercel.app (test logins are supplied with the submission, not kept here)
+
 **Stack:** Next.js 16, React 19, Tailwind 4, Supabase (Postgres, Auth, Storage), Stripe Checkout, Node.js on Vercel.
 
 ## Set up
