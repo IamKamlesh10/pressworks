@@ -7,7 +7,8 @@ let n = 0;
 const t = (text, cx, cy, w, h, maxPt, minPt, font = "jost-bold", color = INK, o = {}) => ({ id: `t${++n}`, type: "text", text, cx, cy, w, h, maxPt, minPt, font, color, align: "center", rotation: 0, tracking: 0, minTracking: -0.04, ...o });
 const s = (shape, cx, cy, w, h, color, rotation = 0) => ({ id: `s${++n}`, type: "shape", shape, cx, cy, w, h, color, rotation });
 const d = (background, ...elements) => ({ background, elements, upload: null });
-const opt = (id, label, multiplier = 1, addPence = 0) => ({ id, label, multiplier, addPence });
+const SWATCH = { clear: "#eaf1f3", holo: "#dcd3ee", kraft: "#c9a77c", correx: "#f4f4f0", oak: "#cfa671", brass: "#d8b65c", steel: "#c4c8ca", alu: "#dadcdc", birch: "#e6cda2", walnut: "#96684a", leather: "#c58f5c" };
+const opt = (id, label, multiplier = 1, addPence = 0) => ({ id, label, multiplier, addPence, ...(SWATCH[id] ? { swatch: SWATCH[id] } : {}) });
 const tiers = [{ min: 100, percent: 10 }, { min: 250, percent: 18 }, { min: 500, percent: 26 }, { min: 1000, percent: 35 }];
 const small = [{ min: 10, percent: 8 }, { min: 25, percent: 14 }, { min: 100, percent: 22 }];
 const range = (a, b) => ({ min: a, max: b });
@@ -84,7 +85,7 @@ const products = [
     templates: [["Cup plate", "Awards", { widthMm: 60, heightMm: 20, shape: "rect" }, d(null, t("{{name}}", 30, 7, 54, 7, 20, 6, "serif", "#000000"), t("{{title}}", 30, 14.5, 54, 4, 9, 5, "jost", "#000000")), "Brass cup plate", { name: "Beatrice Lang", title: "Captain's Cup 2026" }]] },
   { div: 5, slug: "laser-signs", name: "Laser-cut signs & tags", summary: "Cut to shape and engraved, from key tags to door signs.",
     spec: { longMm: range(30, 600), shortMm: range(20, 400), stepMm: 1, presets: [{ label: "Door sign 200 × 100", w: 200, h: 100 }, { label: "Tag 80 × 40", w: 80, h: 40 }, { label: "Round 150", w: 150, h: 150 }], shapes: ["rounded", "rect", "ellipse"],
-      materials: [opt("birch", "3 mm birch ply"), opt("walnut", "4 mm walnut", 1.6), opt("acrylic", "3 mm black acrylic", 1.25), opt("leather", "Veg-tan leather", 1.9)], finishes: [opt("raw", "Sanded"), opt("oiled", "Oiled", 1.12)],
+      materials: [opt("birch", "3 mm birch ply"), opt("walnut", "4 mm walnut", 1.6), opt("acrylic", "3 mm white acrylic", 1.25), opt("leather", "Veg-tan leather", 1.9)], finishes: [opt("raw", "Sanded"), opt("oiled", "Oiled", 1.12)],
       quantity: { min: 1, max: 1000, default: 5 }, variableData: true },
     pricing: { setupPence: 700, basePence: 220, areaPencePerCm2: 3.1, variableDataPence: 30, tiers: small }, print: print({ bleedMm: 0, safeMm: 4, dpi: 300, cornerMm: 10, palette: ["#000000"], background: false }),
     templates: [["Workshop door", "Signs", { widthMm: 200, heightMm: 100, shape: "rounded" }, d(null, t("WORKSHOP", 100, 42, 180, 34, 130, 24, "bebas", "#000000", { tracking: 0.04 }), s("rect", 100, 64, 120, 1.2, "#000000"), t("please knock, tools running", 100, 76, 150, 11, 26, 10, "serif", "#000000")), "Engraved birch door sign"],

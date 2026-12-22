@@ -113,13 +113,12 @@ export function printPng(scene: Scene, art: Artwork, dpi: number): Buffer {
   const svg = sceneToSvg(scene, { includeBleed: true, href: hrefs(art), pixelWidth: width });
   return withDpi(new Resvg(svg, { fitTo: { mode: "width", value: width }, font: { loadSystemFonts: false } }).render().asPng(), dpi);
 }
-export function proofPng(scene: Scene, art: Artwork, config: Config, print: ProductPrint): Buffer {
+export function proofPng(scene: Scene, art: Artwork, config: Config, print: ProductPrint, substrate = "#ffffff"): Buffer {
   const width = scene.w >= scene.h ? 1400 : Math.round((1400 * scene.w) / scene.h);
   const holes = holeCentres(scene, print).map((h) => `<circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="#ffffff" stroke="#9a9a94" stroke-width="0.3"/>`).join("");
   const edge = `<path d="${pathData(outline(config.shape, scene.w / 2, scene.h / 2, scene.w, scene.h, 0, print.cornerMm))}" fill="none" stroke="#9a9a94" stroke-width="${scene.w / 700}"/>`;
-  const svg = sceneToSvg(scene, { href: hrefs(art), clipShape: config.shape, cornerMm: print.cornerMm, overlay: holes + edge, pixelWidth: width });
-  const paper = svg.replace("<g ", `<path fill="#ffffff" d="${pathData(outline(config.shape, scene.w / 2, scene.h / 2, scene.w, scene.h, 0, print.cornerMm))}"/><g `);
-  return new Resvg(paper, { fitTo: { mode: "width", value: width }, font: { loadSystemFonts: false } }).render().asPng();
+  const svg = sceneToSvg(scene, { href: hrefs(art), clipShape: config.shape, cornerMm: print.cornerMm, substrate, overlay: holes + edge, pixelWidth: width });
+  return new Resvg(svg, { fitTo: { mode: "width", value: width }, font: { loadSystemFonts: false } }).render().asPng();
 }
 export const holeCentres = (s: { w: number; h: number }, p: ProductPrint) =>
   p.holes ? [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => ({ x: i ? s.w - p.holes!.insetMm : p.holes!.insetMm, y: j ? s.h - p.holes!.insetMm : p.holes!.insetMm, r: p.holes!.radiusMm })) : [];

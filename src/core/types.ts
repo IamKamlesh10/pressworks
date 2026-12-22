@@ -18,6 +18,8 @@ const option = z.object({
   multiplier: z.number().positive().default(1),
   /** Flat addition per unit, in pence. */
   addPence: pence.default(0),
+  /** Colour of the bare material, for previews only. */
+  swatch: hex.optional(),
 });
 export type ProductOption = z.infer<typeof option>;
 

@@ -176,7 +176,7 @@ export function resizeDesign(d: Design, from: { w: number; h: number }, to: Area
   };
 }
 
-export interface SvgOptions { includeBleed?: boolean; href: (assetId: string) => string | undefined; clipShape?: Config["shape"]; cornerMm?: number; overlay?: string; pixelWidth?: number }
+export interface SvgOptions { includeBleed?: boolean; href: (assetId: string) => string | undefined; clipShape?: Config["shape"]; cornerMm?: number; /** Bare material colour, for previews only: never set for print. */ substrate?: string; overlay?: string; pixelWidth?: number }
 /** Serialises a scene. Colours are schema-checked hex values and hrefs come from our own resolver. */
 export function sceneToSvg(s: Scene, o: SvgOptions): string {
   const b = o.includeBleed ? s.bleed : 0, vw = s.w + 2 * b, vh = s.h + 2 * b;
@@ -186,7 +186,11 @@ export function sceneToSvg(s: Scene, o: SvgOptions): string {
     const href = o.href(n.assetId);
     return href ? `<image href="${esc(href)}" x="${n.cx - n.w / 2}" y="${n.cy - n.h / 2}" width="${n.w}" height="${n.h}" preserveAspectRatio="xMidYMid meet" transform="rotate(${n.rotation} ${n.cx} ${n.cy})"/>` : "";
   }).join("");
-  const clip = o.clipShape ? `<clipPath id="trim"><path d="${pathData(outline(o.clipShape, s.w / 2, s.h / 2, s.w, s.h, 0, o.cornerMm))}"/></clipPath>` : "";
+  const edge = o.clipShape ? pathData(outline(o.clipShape, s.w / 2, s.h / 2, s.w, s.h, 0, o.cornerMm)) : "";
+  const clip = edge ? `<clipPath id="trim"><path d="${edge}"/></clipPath>${o.substrate ? `<path fill="${o.substrate}" d="${edge}"/>` : ""}` : "";
   const size = o.pixelWidth ? ` width="${o.pixelWidth}" height="${Math.round((o.pixelWidth * vh) / vw)}"` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg"${size} viewBox="${-b} ${-b} ${vw} ${vh}">${clip}<g${clip ? ' clip-path="url(#trim)"' : ""}>${body}</g>${o.overlay ?? ""}</svg>`;
 }
+
+/** The bare colour of the chosen material. */
+export const substrateOf = (p: Pick<Product, "spec">, material?: string) => (p.spec.materials.find((m) => m.id === material) ?? p.spec.materials[0]).swatch ?? "#ffffff";

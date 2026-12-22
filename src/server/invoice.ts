@@ -12,7 +12,7 @@ export async function invoicePdf(o: Order, item: Item): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const font = async (n: string) => doc.embedFont(await readFile(path.join(process.cwd(), "public/fonts", n)));
-  const [reg, regX, bold, boldX] = await Promise.all(["jost-latin-400-normal.woff", "jost-latin-ext-400-normal.woff", "jost-latin-700-normal.woff", "jost-latin-ext-700-normal.woff"].map(font));
+  const [reg, regX, bold, boldX] = await Promise.all(["jost-latin-400-normal.ttf", "jost-latin-ext-400-normal.ttf", "jost-latin-700-normal.ttf", "jost-latin-ext-700-normal.ttf"].map(font));
   const page: PDFPage = doc.addPage([595.28, 841.89]);
   const sets = new Map<PDFFont, Set<number>>([reg, regX, bold, boldX].map((f) => [f, new Set(f.getCharacterSet())]));
   /** Draws text, switching to the extended font for letters the main one lacks. */

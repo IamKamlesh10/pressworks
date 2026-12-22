@@ -1,4 +1,5 @@
 import "server-only";
+import { headers } from "next/headers";
 import { cache } from "react";
 import { HttpError } from "./http";
 import { userClient } from "./supabase";
@@ -12,7 +13,8 @@ export interface Profile {
 /** The signed-in person's profile, or null. Suspended accounts count as signed out. */
 export const currentUser = cache(async (): Promise<Profile | null> => {
   const db = await userClient();
-  const { data } = await db.auth.getClaims();
+  const bearer = (await headers()).get("authorization")?.match(/^Bearer (.+)$/)?.[1];
+  const { data } = await db.auth.getClaims(bearer);
   const id = data?.claims.sub;
   if (!id) return null;
   const { data: profile } = await db.from("profiles").select("*").eq("id", id).maybeSingle();

@@ -22,4 +22,4 @@ export async function proxy(req: NextRequest) {
   }
   return res;
 }
-export const config = { matcher: ["/((?!_next/|fonts/|api/v1/webhooks|.*\\.(?:svg|png|ico|woff2?)$).*)"] };
+export const config = { matcher: ["/((?!_next/|fonts/|api/v1/webhooks|api/v1/templates|.*\\.(?:svg|png|ico|woff2?)$).*)"] };

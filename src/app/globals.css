@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #eceeec;
+  --color-sheet: #fbfcfb;
+  --color-ink: #16181a;
+  --color-muted: #565b5c;
+  --color-line: #cdd1ce;
+  --color-accent: #d0321a;
+  --color-accent-dark: #a92512;
+  --color-tint: #dfe4e2;
+  --color-good: #1d6b45;
+  --color-warn: #8a5300;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-head: var(--font-jost), "Futura", ui-sans-serif, sans-serif;
+  --radius-sm: 3px;
+}
+@layer base {
+  html { background: var(--color-base); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+  button, select, summary, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  ::selection { background: var(--color-accent); color: white; }
+}
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .55rem 1.15rem; font-weight: 600; border-radius: 3px; border: 1px solid var(--color-ink); background: transparent; color: var(--color-ink); text-align: center; transition: background .15s, color .15s, transform .15s; }
+  .btn:hover:not(:disabled) { background: var(--color-ink); color: white; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: .5; }
+  .btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: white; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-accent-dark); border-color: var(--color-accent-dark); }
+  .btn-sm { min-height: 36px; padding: .3rem .75rem; font-size: .875rem; }
+  .field { display: block; width: 100%; min-height: 44px; padding: .5rem .7rem; background: white; border: 1px solid #8b918f; border-radius: 3px; font-size: 1rem; }
+  .field[aria-invalid="true"] { border-color: var(--color-accent); }
+  .label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .3rem; }
+  .panel { background: var(--color-sheet); border: 1px solid var(--color-line); border-radius: 3px; }
+  .link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .link:hover { color: var(--color-accent); }
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  /* Trim marks: the corners a printer cuts to. Used only around artwork. */
+  .trim { position: relative; }
+  .trim::before { content: ""; position: absolute; inset: -14px; pointer-events: none; transition: inset .25s cubic-bezier(.2,.8,.2,1); --c: var(--color-ink);
+    background: linear-gradient(var(--c),var(--c)) 14px 0/1px 10px, linear-gradient(var(--c),var(--c)) 0 14px/10px 1px, linear-gradient(var(--c),var(--c)) calc(100% - 14px) 0/1px 10px, linear-gradient(var(--c),var(--c)) 100% 14px/10px 1px, linear-gradient(var(--c),var(--c)) 14px 100%/1px 10px, linear-gradient(var(--c),var(--c)) 0 calc(100% - 14px)/10px 1px, linear-gradient(var(--c),var(--c)) calc(100% - 14px) 100%/1px 10px, linear-gradient(var(--c),var(--c)) 100% calc(100% - 14px)/10px 1px; background-repeat: no-repeat; }
+  .art { transition: transform .3s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 1px 1px rgb(22 24 26 / .18)) drop-shadow(0 8px 16px rgb(22 24 26 / .12)); }
+  .tile:hover .art { transform: translateY(-5px) rotate(-1deg); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

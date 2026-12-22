@@ -3,7 +3,7 @@ import { z } from "zod";
 import { parseCsv } from "@/core/csv";
 import { orderDir, outputName, rowOutput } from "@/core/naming";
 import { priceFor, validateConfig, VAT_RATE, money } from "@/core/pricing";
-import { placeholders } from "@/core/scene";
+import { placeholders, substrateOf } from "@/core/scene";
 import { configSchema, designSchema, type Config, type Design, type ProductPrint, type Row, type Stage } from "@/core/types";
 import JSZip from "jszip";
 import { actorName, type Address, type Profile } from "./auth";
@@ -95,7 +95,10 @@ export async function createOrder(user: Profile, input: z.infer<typeof checkoutS
   await printableScenes(input.design, q.config, q.print, rows);
   await loadArtwork(input.design, q.config, q.print, user.id, 72);
   if (q.price.total !== input.expectedTotal) throw new HttpError(409, `The price has changed to ${money(q.price.total)}. Please check it and continue.`, { total: q.price.total });
-  return getOrder(await q.create());
+  const id = await q.create();
+  // Remember the first address used, so the next checkout is already filled in.
+  if (!user.address.line1) await serviceClient().from("profiles").update({ address: input.address, company: user.company || input.company }).eq("id", user.id);
+  return getOrder(id);
 }
 
 /** One click: same approved artwork and options, at today's price. */
@@ -116,8 +119,9 @@ export async function submitProof(orderId: string, design: Design, actor: Profil
   if (missing.length) throw new HttpError(422, `The order's data has no column for: ${missing.join(", ")}.`);
   const [scene] = await printableScenes(design, item.config, item.print, item.data_rows);
   const art = await loadArtwork(design, item.config, item.print, o.user_id, 200);
+  const product = ok(await serviceClient().from("products").select("*").eq("id", item.product_id).single());
   const preview = `${o.number}/${crypto.randomUUID()}.png`;
-  await writeObject("proofs", preview, proofPng(scene, art, item.config, item.print), "image/png");
+  await writeObject("proofs", preview, proofPng(scene, art, item.config, item.print, substrateOf(toProduct(product), item.config.material)), "image/png");
   const id = ok(await serviceClient().rpc("submit_proof", { p_order: o.id, p_design: design, p_preview: preview, p_notes: art.notes, p_actor: actor?.id ?? null, p_actor_name: actor ? actorName(actor) : "Pressworks", p_note: note })) as unknown as string;
   if (!quiet) await notify({ orderId: o.id, to: o.customer_email, subject: `Proof ready to approve for ${o.number}`, lines: [`Hello ${o.customer_name},`, `A new proof for ${item.description} is ready. We start printing once you approve it.`], link: { label: "Check your proof", path: `/account/orders/${o.id}` } });
   return id;
