@@ -141,7 +141,7 @@ const desktop = async () => {
   await p.getByRole("button", { name: "Back to editing" }).click();
   await p.getByRole("button", { name: "Continue to checkout" }).click();
   await p.waitForURL(/checkout\/stickers/);
-  await p.getByRole("link", { name: "Create account" }).last().click();
+  await p.getByRole("main").getByRole("link", { name: "Create account" }).click();
   await p.getByLabel("Your name").fill("Nadia Clarke");
   await p.getByLabel("Email").fill(email);
   await p.getByLabel("Password").fill(PASSWORD);

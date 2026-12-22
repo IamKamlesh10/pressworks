@@ -4,56 +4,18 @@ import { cookies } from "next/headers";
 import { SiteFooter, SiteHeader } from "@/components/layout/site";
 import "./globals.css";
 
-const grotesk = localFont({
-  variable: "--font-grotesk",
+const jakarta = localFont({
+  variable: "--font-jakarta",
   display: "swap",
-  src: [
-    {
-      path: "../../public/fonts/space-grotesk-latin-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/space-grotesk-latin-600-normal.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/space-grotesk-latin-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+  src: "../../public/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  weight: "200 800",
 });
-const inter = localFont({
-  variable: "--font-inter",
+const newsreader = localFont({
+  variable: "--font-newsreader",
   display: "swap",
-  src: [
-    { path: "../../public/fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../../public/fonts/inter-latin-600-normal.woff2", weight: "600", style: "normal" },
-  ],
-});
-const instrument = localFont({
-  variable: "--font-instrument",
-  display: "swap",
-  src: [
-    {
-      path: "../../public/fonts/instrument-serif-latin-400-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-  ],
-});
-const jetbrains = localFont({
-  variable: "--font-jetbrains",
-  display: "swap",
-  src: [
-    {
-      path: "../../public/fonts/jetbrains-mono-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
+  src: "../../public/fonts/newsreader-latin-400-italic.woff2",
+  weight: "400",
+  style: "italic",
 });
 export const metadata: Metadata = {
   title: {
@@ -65,7 +27,7 @@ export const metadata: Metadata = {
 };
 const isDark = async () => (await cookies()).get("theme")?.value === "dark";
 export const generateViewport = async (): Promise<Viewport> => ({
-  themeColor: (await isDark()) ? "#0a0a1a" : "#f5f0e8",
+  themeColor: (await isDark()) ? "#0d1017" : "#f7f6f3",
 });
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -73,7 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en-GB"
-      className={`${grotesk.variable} ${inter.variable} ${instrument.variable} ${jetbrains.variable} ${dark ? "dark" : ""}`}
+      className={`${jakarta.variable} ${newsreader.variable} ${dark ? "dark" : ""}`}
     >
       <body className="flex min-h-dvh flex-col">
         <a

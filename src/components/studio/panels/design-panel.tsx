@@ -170,7 +170,7 @@ function TemplateList({ props, editor }: PanelProps) {
           <li key={t.id}>
             <button
               type="button"
-              className="tile w-full rounded-xl border border-line bg-tint p-3 text-sm hover:border-accent"
+              className="tile w-full rounded-md border border-line bg-tint p-3 text-sm hover:border-accent"
               onClick={() => applyTemplate(t)}
             >
               <img

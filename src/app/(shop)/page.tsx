@@ -58,7 +58,7 @@ export default async function Home() {
       </section>
       <section className="wrap grid gap-10 py-14 lg:grid-cols-[1fr_1.4fr]">
         <h2 className="text-3xl sm:text-4xl">
-          Nothing prints until <em>you say so</em>
+          How it <em>works</em>
         </h2>
         <ol className="grid gap-6 sm:grid-cols-3">
           {[
@@ -101,7 +101,7 @@ export default async function Home() {
             .map((t) => (
               <li
                 key={t.id}
-                className="tile grid h-64 w-72 shrink-0 place-items-center rounded-2xl border border-line bg-tint p-9"
+                className="tile grid h-64 w-72 shrink-0 place-items-center rounded-md border border-line bg-tint p-9"
               >
                 <TemplateArt t={t} className="max-h-44 w-auto max-w-full" />
               </li>

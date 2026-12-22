@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClosingMessage } from "@/components/layout/closing-message";
 import { currentUser } from "@/server/platform/auth";
 import { SignOut } from "@/components/ui/actions";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -18,7 +19,7 @@ export async function SiteHeader({ dark }: { dark: boolean }) {
         </Link>
         <nav
           aria-label="Main"
-          className="order-3 -mx-4 flex w-[calc(100%+2rem)] gap-6 overflow-x-auto border-t border-line px-4 text-[.95rem] sm:order-none sm:mx-0 sm:w-auto sm:rounded-full sm:border sm:bg-sheet sm:px-6"
+          className="order-3 -mx-4 flex w-[calc(100%+2rem)] gap-6 overflow-x-auto border-t border-line px-4 text-[.95rem] sm:order-none sm:mx-0 sm:w-auto sm:rounded-sm sm:border sm:bg-sheet sm:px-6"
         >
           <Link className={item} href="/#products">
             Products
@@ -56,12 +57,12 @@ export async function SiteHeader({ dark }: { dark: boolean }) {
 }
 export const SiteFooter = () => (
   <footer className="mt-24 border-t border-line">
-    <div className="wrap flex flex-wrap justify-between gap-x-10 gap-y-2 py-8 text-sm text-muted">
-      <p>
-        Pressworks is a trainee selection project built from the Digital Heroes brief. No real goods
-        are sold.
-      </p>
-      <p>Prices include VAT and UK delivery.</p>
+    <ClosingMessage />
+    <div className="border-t border-line first:border-t-0">
+      <div className="wrap flex flex-wrap justify-between gap-x-10 gap-y-2 py-6 text-sm text-muted">
+        <p>© {new Date().getFullYear()} Pressworks · All rights reserved</p>
+        <p>Prices include VAT and UK delivery.</p>
+      </div>
     </div>
   </footer>
 );
