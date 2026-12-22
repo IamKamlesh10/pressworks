@@ -179,40 +179,34 @@
   :root.dark .panel {
     box-shadow: none;
   }
-  /* Product cards: two wide ones among the six, each with its own tint in the light theme. */
-  .bento > li {
+  /* Product cards: all one size, each with its own tint in the light theme. */
+  .tiles > li {
     border-radius: 26px;
     background: var(--card);
     box-shadow: 0 18px 50px rgb(10 80 85 / 0.09);
   }
-  .bento > li:nth-child(6n + 1) {
+  .tiles > li:nth-child(6n + 1) {
     --card: #cdebe6;
   }
-  .bento > li:nth-child(6n + 2) {
+  .tiles > li:nth-child(6n + 2) {
     --card: #d7e8fb;
   }
-  .bento > li:nth-child(6n + 3) {
+  .tiles > li:nth-child(6n + 3) {
     --card: #e2f1d4;
   }
-  .bento > li:nth-child(6n + 4) {
+  .tiles > li:nth-child(6n + 4) {
     --card: #f9ecc8;
   }
-  .bento > li:nth-child(6n + 5) {
+  .tiles > li:nth-child(6n + 5) {
     --card: #e5e1fa;
   }
-  .bento > li:nth-child(6n) {
+  .tiles > li:nth-child(6n) {
     --card: #fbe3da;
   }
-  :root.dark .bento > li {
+  :root.dark .tiles > li {
     background: var(--color-sheet);
     border: 1px solid var(--color-line);
     box-shadow: none;
-  }
-  @media (min-width: 64rem) {
-    .bento > li:nth-child(6n + 1),
-    .bento > li:nth-child(6n) {
-      grid-column: span 2;
-    }
   }
   .drift {
     scrollbar-width: none;

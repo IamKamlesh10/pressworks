@@ -34,7 +34,7 @@ export default async function Home() {
         <h2 className="mb-6 text-center text-3xl sm:text-4xl">
           Six workshops, <em>one roof</em>
         </h2>
-        <ul className="bento grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="tiles grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {divisions.map((d) => {
             const t = inDivision(d.id)[0];
             return (
