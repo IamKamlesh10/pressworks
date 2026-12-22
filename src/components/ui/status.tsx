@@ -22,7 +22,7 @@ export const FILES_NAME: Record<Order["files_status"], string> = {
   failed: "Failed",
 };
 const box =
-  "inline-block whitespace-nowrap rounded-sm border px-2.5 py-0.5 font-head text-[.8rem] font-semibold";
+  "inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 font-head text-[.8rem] font-semibold";
 export const StageTag = ({ stage }: { stage: Stage }) => (
   <span
     className={`${box} ${stage === "completed" ? "border-fill bg-fill text-white" : stage === "proof" ? "border-copper bg-copper text-white" : stage === "quote" ? "border-edge" : "border-accent/30 bg-tint text-accent-dark"}`}

@@ -11,11 +11,11 @@ export default async function Home() {
   return (
     <>
       <section className="wrap pt-10 pb-16 sm:pt-16">
-        <div className="mb-10 max-w-3xl">
-          <h1 className="text-[clamp(2.4rem,6vw,3.75rem)]">
+        <div className="mx-auto mb-10 max-w-3xl text-center">
+          <h1 className="text-[clamp(2.4rem,6vw,4.4rem)]">
             Set the size. See the price. Send it to <em>print</em>.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted">
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-muted">
             Stickers, race numbers, boards, stamps, trophies and laser-cut work. Design it here,
             approve the proof, and we make exactly that.
           </p>
@@ -31,18 +31,15 @@ export default async function Home() {
         />
       </section>
       <section id="products" className="wrap scroll-mt-4 py-10">
-        <h2 className="mb-6 text-3xl sm:text-4xl">
+        <h2 className="mb-6 text-center text-3xl sm:text-4xl">
           Six workshops, <em>one roof</em>
         </h2>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="bento grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {divisions.map((d) => {
             const t = inDivision(d.id)[0];
             return (
-              <li key={d.id} className="panel overflow-hidden">
-                <Link
-                  href={`/products/${d.slug}`}
-                  className="tile flex h-full flex-col transition-colors hover:bg-raised"
-                >
+              <li key={d.id} className="overflow-hidden">
+                <Link href={`/products/${d.slug}`} className="tile flex h-full flex-col">
                   <div className="grid h-60 place-items-center p-10">
                     {t && <TemplateArt t={t} className="max-h-40 w-auto max-w-full" />}
                   </div>
@@ -101,7 +98,7 @@ export default async function Home() {
             .map((t) => (
               <li
                 key={t.id}
-                className="tile grid h-64 w-72 shrink-0 place-items-center rounded-md border border-line bg-tint p-9"
+                className="tile grid h-64 w-72 shrink-0 place-items-center rounded-3xl border border-line bg-tint p-9"
               >
                 <TemplateArt t={t} className="max-h-44 w-auto max-w-full" />
               </li>

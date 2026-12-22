@@ -1,52 +1,66 @@
 @import "tailwindcss";
 
 @theme {
-  --color-base: #f7f6f3;
+  --color-base: #eff7f6;
   --color-sheet: #ffffff;
-  --color-ink: #14182a;
-  --color-muted: #575c6e;
-  --color-line: #dcdcd8;
-  --color-accent: #2f4a9c;
-  --color-accent-dark: #233878;
-  --color-tint: #e9ecf5;
-  --color-edge: #82879a;
+  --color-ink: #0f2429;
+  --color-muted: #4c6468;
+  --color-line: #d8eae8;
+  --color-accent: #0a6c74;
+  --color-accent-dark: #07535a;
+  --color-tint: #dff0ee;
+  --color-edge: #74908f;
   --color-good: #1f6b45;
   --color-warn: #7d5200;
   --color-danger: #b3261e;
   --color-notice: #cd8a4b;
   --color-notice-dark: #8f5a24;
-  --color-chart: #2f4a9c;
+  --color-chart: #0a6c74;
   --color-raised: #ffffff;
   --color-bar: #ffffff; /* solid, for bars that content scrolls under */
-  /* Fills that carry white text, and the print limit on artwork: the same in both themes. */
-  --color-fill: #2f4a9c;
-  --color-fill-dark: #233878;
+  /* Fills that carry white text, and the print limit on artwork. */
+  --color-fill: #0a6c74;
+  --color-fill-dark: #07535a;
   --color-copper: #8f5a24;
   --color-limit: #d8442f;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-head: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-head: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: 4px;
 }
-/* Dark theme: flat ink navy. Artwork keeps its own colours. */
+/* Dark theme: see-through cards over near-black navy. Artwork keeps its own colours. */
 :root.dark {
   color-scheme: dark;
-  --color-base: #0d1017;
-  --color-sheet: #151a24;
-  --color-raised: #1d2431;
-  --color-bar: #151a24;
-  --color-ink: #eff1f7;
-  --color-muted: #b0b6c6;
-  --color-line: #272e3c;
-  --color-accent: #9db2f2;
-  --color-accent-dark: #c0cdf7;
-  --color-tint: #1a202c;
-  --color-edge: #717a92;
-  --color-good: #7fc79b;
+  --color-base: #0a0a1a;
+  --color-sheet: rgb(255 255 255 / 0.04);
+  --color-raised: rgb(255 255 255 / 0.05);
+  --color-bar: #0d1018;
+  --color-ink: #f1f3f5;
+  --color-muted: #b3b8bd;
+  --color-line: rgb(134 182 150 / 0.17);
+  --color-accent: #86b696;
+  --color-accent-dark: #a9d0b5;
+  --color-tint: rgb(255 255 255 / 0.045);
+  --color-edge: #74877b;
+  --color-good: #86b696;
   --color-warn: #eab765;
   --color-danger: #ff9c8f;
   --color-notice-dark: #e8b98a;
-  --color-chart: #7f97e6;
+  --color-chart: #6fa37a;
+  --color-fill: #3f6b54;
+  --color-fill-dark: #345945;
+}
+/* Soft glows that stay put behind the see-through cards as the page scrolls. */
+:root.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52rem 42rem at 0% 12%, rgb(63 107 84 / 0.34), transparent 70%),
+    radial-gradient(46rem 36rem at 96% 0%, rgb(111 163 122 / 0.13), transparent 70%),
+    radial-gradient(44rem 36rem at 60% 82%, rgb(205 138 75 / 0.13), transparent 70%),
+    radial-gradient(44rem 38rem at 4% 104%, rgb(63 107 84 / 0.24), transparent 70%);
 }
 :root.dark option {
   background: var(--color-bar);
@@ -66,16 +80,14 @@
   h2,
   h3 {
     font-family: var(--font-head);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-weight: 750;
+    letter-spacing: -0.03em;
     line-height: 1.08;
     text-wrap: balance;
   }
-  /* The one flourish: a word or two of a heading in blue serif italic. */
+  /* The one flourish: a word or two of a heading in the accent colour. */
   :is(h1, h2, h3) em {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-style: normal;
     color: var(--color-accent);
   }
   button,
@@ -107,8 +119,8 @@
     font-family: var(--font-head);
     font-size: 0.95rem;
     font-weight: 600;
-    border-radius: 4px;
-    border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
     background: var(--color-sheet);
     color: var(--color-ink);
     text-align: center;
@@ -146,7 +158,7 @@
     padding: 0.5rem 0.7rem;
     background: var(--color-raised);
     border: 1px solid var(--color-edge);
-    border-radius: 4px;
+    border-radius: 14px;
     font-size: 1rem;
   }
   .field[aria-invalid="true"] {
@@ -161,7 +173,46 @@
   .panel {
     background: var(--color-sheet);
     border: 1px solid var(--color-line);
-    border-radius: 6px;
+    border-radius: 26px;
+    box-shadow: 0 18px 50px rgb(10 80 85 / 0.09);
+  }
+  :root.dark .panel {
+    box-shadow: none;
+  }
+  /* Product cards: two wide ones among the six, each with its own tint in the light theme. */
+  .bento > li {
+    border-radius: 26px;
+    background: var(--card);
+    box-shadow: 0 18px 50px rgb(10 80 85 / 0.09);
+  }
+  .bento > li:nth-child(6n + 1) {
+    --card: #cdebe6;
+  }
+  .bento > li:nth-child(6n + 2) {
+    --card: #d7e8fb;
+  }
+  .bento > li:nth-child(6n + 3) {
+    --card: #e2f1d4;
+  }
+  .bento > li:nth-child(6n + 4) {
+    --card: #f9ecc8;
+  }
+  .bento > li:nth-child(6n + 5) {
+    --card: #e5e1fa;
+  }
+  .bento > li:nth-child(6n) {
+    --card: #fbe3da;
+  }
+  :root.dark .bento > li {
+    background: var(--color-sheet);
+    border: 1px solid var(--color-line);
+    box-shadow: none;
+  }
+  @media (min-width: 64rem) {
+    .bento > li:nth-child(6n + 1),
+    .bento > li:nth-child(6n) {
+      grid-column: span 2;
+    }
   }
   .drift {
     scrollbar-width: none;

@@ -6,9 +6,9 @@ import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { money } from "@/core/orders/pricing";
 import type { Order, Item } from "@/server/services/orders";
 
-const ink = rgb(0.078, 0.094, 0.165),
-  grey = rgb(0.341, 0.361, 0.431),
-  accent = rgb(0.184, 0.29, 0.612);
+const ink = rgb(0.059, 0.141, 0.161),
+  grey = rgb(0.298, 0.392, 0.408),
+  accent = rgb(0.039, 0.424, 0.455);
 
 export async function invoicePdf(o: Order, item: Item): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
@@ -17,10 +17,10 @@ export async function invoicePdf(o: Order, item: Item): Promise<Uint8Array> {
     doc.embedFont(await readFile(path.join(process.cwd(), "public/fonts", n)));
   const [reg, regX, bold, boldX] = await Promise.all(
     [
-      "plus-jakarta-sans-latin-400-normal.ttf",
-      "plus-jakarta-sans-latin-ext-400-normal.ttf",
-      "plus-jakarta-sans-latin-700-normal.ttf",
-      "plus-jakarta-sans-latin-ext-700-normal.ttf",
+      "nunito-sans-latin-400-normal.ttf",
+      "nunito-sans-latin-ext-400-normal.ttf",
+      "nunito-sans-latin-700-normal.ttf",
+      "nunito-sans-latin-ext-700-normal.ttf",
     ].map(font),
   );
   const page: PDFPage = doc.addPage([595.28, 841.89]);

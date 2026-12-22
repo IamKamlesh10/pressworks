@@ -38,9 +38,9 @@ export function ConfigFields({
     num = (v: string) => (v === "" ? NaN : Number(v));
   const round = c.shape === "ellipse",
     portrait = c.heightMm > c.widthMm;
-  const choice = "min-h-11 rounded-sm border px-3 py-1.5 text-sm font-semibold";
+  const choice = "min-h-11 rounded-full border px-3 py-1.5 text-sm font-semibold";
   const on = "border-fill bg-fill text-white",
-    off = "border-edge bg-raised hover:border-accent";
+    off = "border-line bg-raised hover:border-accent";
   return (
     <div className="grid gap-5">
       <fieldset>

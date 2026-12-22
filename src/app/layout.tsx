@@ -4,18 +4,17 @@ import { cookies } from "next/headers";
 import { SiteFooter, SiteHeader } from "@/components/layout/site";
 import "./globals.css";
 
-const jakarta = localFont({
-  variable: "--font-jakarta",
+const bricolage = localFont({
+  variable: "--font-bricolage",
   display: "swap",
-  src: "../../public/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  src: "../../public/fonts/bricolage-grotesque-latin-wght-normal.woff2",
   weight: "200 800",
 });
-const newsreader = localFont({
-  variable: "--font-newsreader",
+const nunito = localFont({
+  variable: "--font-nunito",
   display: "swap",
-  src: "../../public/fonts/newsreader-latin-400-italic.woff2",
-  weight: "400",
-  style: "italic",
+  src: "../../public/fonts/nunito-sans-latin-wght-normal.woff2",
+  weight: "200 1000",
 });
 export const metadata: Metadata = {
   title: {
@@ -27,16 +26,13 @@ export const metadata: Metadata = {
 };
 const isDark = async () => (await cookies()).get("theme")?.value === "dark";
 export const generateViewport = async (): Promise<Viewport> => ({
-  themeColor: (await isDark()) ? "#0d1017" : "#f7f6f3",
+  themeColor: (await isDark()) ? "#0a0a1a" : "#eff7f6",
 });
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const dark = await isDark();
   return (
-    <html
-      lang="en-GB"
-      className={`${jakarta.variable} ${newsreader.variable} ${dark ? "dark" : ""}`}
-    >
+    <html lang="en-GB" className={`${bricolage.variable} ${nunito.variable} ${dark ? "dark" : ""}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

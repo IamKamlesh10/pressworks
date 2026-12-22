@@ -34,7 +34,7 @@ export default async function Division(props: P) {
               key={p.id}
               className="panel tile grid items-center gap-6 p-6 md:grid-cols-[1.2fr_1fr] md:p-9"
             >
-              <div className="flex min-h-48 items-center justify-center gap-8 rounded-md border border-line bg-tint p-8">
+              <div className="flex min-h-48 items-center justify-center gap-8 rounded-3xl border border-line bg-tint p-8">
                 {ts.slice(0, 2).map((t, i) => (
                   <TemplateArt
                     key={t.id}

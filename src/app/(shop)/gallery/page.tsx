@@ -51,7 +51,7 @@ export default async function Gallery({
                   return (
                     <li key={t.id}>
                       <Link className="tile block" href={`/studio/${p.slug}?template=${t.id}`}>
-                        <div className="grid h-72 place-items-center rounded-md border border-line bg-tint p-10">
+                        <div className="grid h-72 place-items-center rounded-3xl border border-line bg-tint p-10">
                           <TemplateArt t={t} className="max-h-52 w-auto max-w-full" />
                         </div>
                         <p className="mt-3 font-semibold">{t.caption || t.name}</p>

@@ -48,7 +48,7 @@ export function Drift({ label, children }: { label: string; children: ReactNode 
         role="region"
         aria-label={label}
         tabIndex={0}
-        className="drift flex overflow-x-auto rounded-md"
+        className="drift flex overflow-x-auto rounded-3xl"
         onPointerEnter={(e) => e.pointerType === "mouse" && hold()}
         onPointerLeave={(e) => e.pointerType === "mouse" && release()}
         onTouchStart={hold}
