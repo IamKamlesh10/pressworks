@@ -59,6 +59,7 @@ docs/                     Architecture, database and decisions
 ## Tests
 
 ```bash
+npm run format      # tidy the code layout with Prettier
 npm test            # engine: pricing, print area, fitting, CSV, PDF against PNG, invoice
 npm run test:api    # orders, files, uploads and permissions, against a running site
 npm run test:e2e    # the brief's checklist in a real browser (needs Playwright)

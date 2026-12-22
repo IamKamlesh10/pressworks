@@ -10,6 +10,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "node --env-file=.env.local tests/e2e/journeys.mjs",
     "test:api": "node --env-file=.env.local tests/api/orders.mjs"
@@ -41,6 +43,7 @@
     "@types/papaparse": "^5.5.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"

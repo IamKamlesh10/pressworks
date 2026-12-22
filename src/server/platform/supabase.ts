@@ -8,14 +8,19 @@ import { env } from "@/server/platform/env";
 export async function userClient(): Promise<SupabaseClient> {
   const bearer = (await headers()).get("authorization");
   if (bearer?.startsWith("Bearer "))
-    return createClient(env.supabaseUrl, env.supabaseKey, { global: { headers: { Authorization: bearer } }, auth: { persistSession: false, autoRefreshToken: false } });
+    return createClient(env.supabaseUrl, env.supabaseKey, {
+      global: { headers: { Authorization: bearer } },
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
   const jar = await cookies();
   return createServerClient(env.supabaseUrl, env.supabaseKey, {
     cookies: {
       getAll: () => jar.getAll(),
       setAll: (list) => {
         // Server components cannot set cookies; proxy.ts refreshes the session for them.
-        try { for (const c of list) jar.set(c.name, c.value, c.options); } catch {}
+        try {
+          for (const c of list) jar.set(c.name, c.value, c.options);
+        } catch {}
       },
     },
   });
@@ -23,4 +28,7 @@ export async function userClient(): Promise<SupabaseClient> {
 
 let admin: SupabaseClient | null = null;
 /** Bypasses row-level security. Use only after an explicit permission check. */
-export const serviceClient = () => (admin ??= createClient(env.supabaseUrl, env.supabaseSecret, { auth: { persistSession: false, autoRefreshToken: false } }));
+export const serviceClient = () =>
+  (admin ??= createClient(env.supabaseUrl, env.supabaseSecret, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  }));

@@ -28,11 +28,17 @@ export const specSchema = z.object({
   longMm: z.object({ min: z.number().positive(), max: z.number().positive() }),
   shortMm: z.object({ min: z.number().positive(), max: z.number().positive() }),
   stepMm: z.number().positive().default(1),
-  presets: z.array(z.object({ label: z.string(), w: z.number().positive(), h: z.number().positive() })).min(1),
+  presets: z
+    .array(z.object({ label: z.string(), w: z.number().positive(), h: z.number().positive() }))
+    .min(1),
   shapes: z.array(z.enum(SHAPES)).min(1),
   materials: z.array(option).min(1),
   finishes: z.array(option).min(1),
-  quantity: z.object({ min: z.number().int().positive(), max: z.number().int().positive(), default: z.number().int().positive() }),
+  quantity: z.object({
+    min: z.number().int().positive(),
+    max: z.number().int().positive(),
+    default: z.number().int().positive(),
+  }),
   /** Accepts a CSV: one artwork file is produced per row. */
   variableData: z.boolean().default(false),
 });
@@ -47,7 +53,9 @@ export const pricingSchema = z.object({
   areaPencePerCm2: pence,
   variableDataPence: pence.default(0),
   /** Percent off per-unit charges, from `min` units upwards. */
-  tiers: z.array(z.object({ min: z.number().int().positive(), percent: z.number().min(0).max(90) })),
+  tiers: z.array(
+    z.object({ min: z.number().int().positive(), percent: z.number().min(0).max(90) }),
+  ),
 });
 export type ProductPricing = z.infer<typeof pricingSchema>;
 
@@ -111,9 +119,18 @@ export const textElement = z.object({
   tracking: z.number().min(-0.2).max(1).default(0),
   minTracking: z.number().min(-0.2).max(1).default(-0.04),
 });
-export const shapeElement = z.object({ ...box, type: z.literal("shape"), shape: z.enum(["rect", "ellipse"]), color: hex });
+export const shapeElement = z.object({
+  ...box,
+  type: z.literal("shape"),
+  shape: z.enum(["rect", "ellipse"]),
+  color: hex,
+});
 export const imageElement = z.object({ ...box, type: z.literal("image"), assetId: z.uuid() });
-export const elementSchema = z.discriminatedUnion("type", [textElement, shapeElement, imageElement]);
+export const elementSchema = z.discriminatedUnion("type", [
+  textElement,
+  shapeElement,
+  imageElement,
+]);
 export type TextElement = z.infer<typeof textElement>;
 export type ShapeElement = z.infer<typeof shapeElement>;
 export type ImageElement = z.infer<typeof imageElement>;
@@ -123,7 +140,10 @@ export const designSchema = z.object({
   background: hex.nullable(),
   elements: z.array(elementSchema).max(60),
   /** Finished artwork supplied instead of an in-browser design. */
-  upload: z.object({ assetId: z.uuid(), name: z.string().max(200) }).nullable().default(null),
+  upload: z
+    .object({ assetId: z.uuid(), name: z.string().max(200) })
+    .nullable()
+    .default(null),
 });
 export type Design = z.infer<typeof designSchema>;
 

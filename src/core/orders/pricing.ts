@@ -45,8 +45,14 @@ export function validateConfig(spec: ProductSpec, c: Config): string[] {
   if (!spec.shapes.includes(c.shape)) errors.push("That shape is not available for this product.");
   if (!spec.materials.some((m) => m.id === c.material)) errors.push("Choose a material.");
   if (!spec.finishes.some((f) => f.id === c.finish)) errors.push("Choose a finish.");
-  if (!Number.isInteger(c.quantity) || c.quantity < spec.quantity.min || c.quantity > spec.quantity.max)
-    errors.push(`Quantity must be a whole number from ${spec.quantity.min} to ${spec.quantity.max}.`);
+  if (
+    !Number.isInteger(c.quantity) ||
+    c.quantity < spec.quantity.min ||
+    c.quantity > spec.quantity.max
+  )
+    errors.push(
+      `Quantity must be a whole number from ${spec.quantity.min} to ${spec.quantity.max}.`,
+    );
   if (c.variableData && !spec.variableData) errors.push("This product does not take a data file.");
   return errors;
 }
@@ -69,7 +75,17 @@ export function priceFor(spec: ProductSpec, pricing: ProductPricing, c: Config):
   const net = goods - discountNet + pricing.setupPence;
   const vat = Math.round(net * VAT_RATE);
   const total = net + vat;
-  return { unitNet, discountPercent, setupNet: pricing.setupPence, discountNet, net, vat, total, unitGross: total / c.quantity, nextTier: next };
+  return {
+    unitNet,
+    discountPercent,
+    setupNet: pricing.setupPence,
+    discountNet,
+    net,
+    vat,
+    total,
+    unitGross: total / c.quantity,
+    nextTier: next,
+  };
 }
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
