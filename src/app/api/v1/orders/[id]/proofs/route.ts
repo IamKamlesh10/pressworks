@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { designSchema } from "@/core/types";
-import { requireUser } from "@/server/auth";
-import { route } from "@/server/http";
-import { getOrderFor, submitProof } from "@/server/orders";
+import { requireUser } from "@/server/platform/auth";
+import { route } from "@/server/platform/http";
+import { getOrderFor, submitProof } from "@/server/services/orders";
 export const maxDuration = 60;
 /** Submits a revised design as the next proof version. Open to the customer and to staff. */
 export const POST = route<{ id: string }>(async (req, { id }) => {

@@ -1,10 +1,10 @@
 import { z } from "zod";
-import { MAX_ROWS, parseCsv } from "@/core/csv";
-import { buildScene, placeholders } from "@/core/scene";
+import { MAX_ROWS, parseCsv } from "@/core/orders/csv";
+import { buildScene, placeholders } from "@/core/design/scene";
 import { configSchema, designSchema } from "@/core/types";
-import { getProduct } from "@/server/catalogue";
-import { route } from "@/server/http";
-import { serverFonts } from "@/server/render";
+import { getProduct } from "@/server/services/catalogue";
+import { route } from "@/server/platform/http";
+import { serverFonts } from "@/server/documents/render";
 
 /** Checks a data file against a design, row by row, without creating anything. */
 export const POST = route(async (req) => {

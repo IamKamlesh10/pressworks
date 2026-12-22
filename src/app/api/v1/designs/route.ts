@@ -1,14 +1,14 @@
 import { z } from "zod";
-import { validateConfig } from "@/core/pricing";
-import { buildScene } from "@/core/scene";
-import { scoreDesign } from "@/core/score";
+import { validateConfig } from "@/core/orders/pricing";
+import { buildScene } from "@/core/design/scene";
+import { scoreDesign } from "@/core/design/score";
 import { configSchema, designSchema } from "@/core/types";
-import { loadAssets } from "@/server/assets";
-import { requireUser } from "@/server/auth";
-import { toProduct } from "@/server/catalogue";
-import { HttpError, ok, route } from "@/server/http";
-import { serverFonts } from "@/server/render";
-import { serviceClient, userClient } from "@/server/supabase";
+import { loadAssets } from "@/server/services/assets";
+import { requireUser } from "@/server/platform/auth";
+import { toProduct } from "@/server/services/catalogue";
+import { HttpError, ok, route } from "@/server/platform/http";
+import { serverFonts } from "@/server/documents/render";
+import { serviceClient, userClient } from "@/server/platform/supabase";
 
 export const GET = route(async () => { const u = await requireUser(); return ok(await (await userClient()).from("designs").select("*").eq("user_id", u.id).order("updated_at", { ascending: false })); });
 /** Saves a draft. Unlike checkout this accepts unfinished work; the score says what is left to fix. */

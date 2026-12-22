@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { priceFor, validateConfig } from "@/core/pricing";
+import { priceFor, validateConfig } from "@/core/orders/pricing";
 import { configSchema } from "@/core/types";
-import { getProduct } from "@/server/catalogue";
-import { HttpError, route } from "@/server/http";
+import { getProduct } from "@/server/services/catalogue";
+import { HttpError, route } from "@/server/platform/http";
 
 /** The same engine the browser runs, for clients that cannot (a mobile app, an integration). */
 export const POST = route(async (req) => {

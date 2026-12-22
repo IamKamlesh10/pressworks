@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { SiteFooter, SiteHeader } from "@/components/site";
+import { SiteFooter, SiteHeader } from "@/components/layout/site";
 import "./globals.css";
 
 const jost = localFont({ variable: "--font-jost", display: "swap", src: [{ path: "../../public/fonts/jost-latin-600-normal.woff2", weight: "600" }, { path: "../../public/fonts/jost-latin-700-normal.woff2", weight: "700" }] });

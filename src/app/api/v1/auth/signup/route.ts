@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { env } from "@/server/env";
-import { HttpError, route } from "@/server/http";
-import { serviceClient, userClient } from "@/server/supabase";
+import { env } from "@/server/platform/env";
+import { HttpError, route } from "@/server/platform/http";
+import { serviceClient, userClient } from "@/server/platform/supabase";
 
 const body = z.object({ name: z.string().trim().min(1, "Enter your name.").max(120), email: z.email("Enter a valid email address.").toLowerCase(), password: z.string().min(8, "Use at least 8 characters for your password.").max(72) });
 export const POST = route(async (req) => {

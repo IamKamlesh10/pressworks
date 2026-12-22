@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { when } from "@/components/status";
-import { ok } from "@/server/http";
-import { userClient } from "@/server/supabase";
+import { when } from "@/components/ui/status";
+import { ok } from "@/server/platform/http";
+import { userClient } from "@/server/platform/supabase";
 const STATUS: Record<string, string> = { sent: "Sent", failed: "Failed", not_configured: "Recorded only, email is not set up" };
 export default async function Emails() {
   const list = ok(await (await userClient()).from("email_log").select("*").order("id", { ascending: false }).limit(100));

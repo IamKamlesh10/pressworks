@@ -1,13 +1,13 @@
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
-import { validateConfig } from "@/core/pricing";
-import { placeholders } from "@/core/scene";
+import { validateConfig } from "@/core/orders/pricing";
+import { placeholders } from "@/core/design/scene";
 import { configSchema, designSchema } from "@/core/types";
-import { requireAdmin } from "@/server/auth";
-import { toProduct } from "@/server/catalogue";
-import { HttpError, ok, route } from "@/server/http";
-import { printableScenes } from "@/server/render";
-import { serviceClient } from "@/server/supabase";
+import { requireAdmin } from "@/server/platform/auth";
+import { toProduct } from "@/server/services/catalogue";
+import { HttpError, ok, route } from "@/server/platform/http";
+import { printableScenes } from "@/server/documents/render";
+import { serviceClient } from "@/server/platform/supabase";
 /** Publishes a design made in the studio as a template. */
 export const POST = route(async (req) => {
   await requireAdmin();

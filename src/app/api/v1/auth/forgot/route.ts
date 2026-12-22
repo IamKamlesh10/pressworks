@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { env } from "@/server/env";
-import { route } from "@/server/http";
-import { userClient } from "@/server/supabase";
+import { env } from "@/server/platform/env";
+import { route } from "@/server/platform/http";
+import { userClient } from "@/server/platform/supabase";
 
 /** Always succeeds, so it cannot be used to find out who has an account. */
 export const POST = route(async (req) => {

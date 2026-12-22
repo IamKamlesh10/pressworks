@@ -1,10 +1,10 @@
 import { after } from "next/server";
 import { z } from "zod";
-import { requireUser } from "@/server/auth";
-import { notify } from "@/server/email";
-import { HttpError, ok, route } from "@/server/http";
-import { approveProof, generateFiles, getOrder, requestChanges } from "@/server/orders";
-import { serviceClient } from "@/server/supabase";
+import { requireUser } from "@/server/platform/auth";
+import { notify } from "@/server/services/email";
+import { HttpError, ok, route } from "@/server/platform/http";
+import { approveProof, generateFiles, getOrder, requestChanges } from "@/server/services/orders";
+import { serviceClient } from "@/server/platform/supabase";
 
 export const maxDuration = 300;
 /** Only the customer who owns the order can approve: staff approving for them would defeat the gate. */

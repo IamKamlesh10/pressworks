@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { currentUser, requireUser } from "@/server/auth";
-import { ok, route } from "@/server/http";
-import { userClient } from "@/server/supabase";
+import { currentUser, requireUser } from "@/server/platform/auth";
+import { ok, route } from "@/server/platform/http";
+import { userClient } from "@/server/platform/supabase";
 
 export const GET = route(async () => ({ user: await currentUser() }));
 const body = z.object({

@@ -1,9 +1,9 @@
-import { RevenueChart, type Day } from "@/components/revenue-chart";
-import { money } from "@/core/pricing";
-import { requireAdmin } from "@/server/auth";
-import { londonRange } from "@/server/dates";
-import { ok } from "@/server/http";
-import { serviceClient } from "@/server/supabase";
+import { RevenueChart, type Day } from "@/components/admin/revenue-chart";
+import { money } from "@/core/orders/pricing";
+import { requireAdmin } from "@/server/platform/auth";
+import { londonRange } from "@/lib/london-dates";
+import { ok } from "@/server/platform/http";
+import { serviceClient } from "@/server/platform/supabase";
 interface Report { orders: number; net: number; vat: number; total: number; days: Day[]; families: { name: string; orders: number; units: number; net: number; completed: number }[] }
 export default async function Reports({ searchParams }: { searchParams: Promise<{ from?: string; to?: string }> }) {
   await requireAdmin();

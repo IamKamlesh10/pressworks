@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionButton } from "@/components/actions";
-import { ProofDecision } from "@/components/proof-decision";
-import { ProofHistory, ProofImage, Spec } from "@/components/proofs";
-import { day, Pipeline, when } from "@/components/status";
-import { money } from "@/core/pricing";
-import { currentUser } from "@/server/auth";
-import { itemRows, readOrder } from "@/server/order-page";
+import { ActionButton } from "@/components/ui/actions";
+import { ProofDecision } from "@/components/orders/proof-decision";
+import { ProofHistory, ProofImage, Spec } from "@/components/orders/proofs";
+import { day, Pipeline, when } from "@/components/ui/status";
+import { money } from "@/core/orders/pricing";
+import { currentUser } from "@/server/platform/auth";
+import { itemRows, readOrder } from "@/server/services/order-details";
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params, user = (await currentUser())!, r = await readOrder(id);

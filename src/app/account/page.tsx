@@ -1,13 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { ActionButton } from "@/components/actions";
-import { day, PROOF_NAME, StageTag } from "@/components/status";
-import { money } from "@/core/pricing";
+import { ActionButton } from "@/components/ui/actions";
+import { day, PROOF_NAME, StageTag } from "@/components/ui/status";
+import { money } from "@/core/orders/pricing";
 import type { Config, Design } from "@/core/types";
-import { currentUser } from "@/server/auth";
-import { ok } from "@/server/http";
-import type { FullOrder } from "@/server/orders";
-import { userClient } from "@/server/supabase";
+import { currentUser } from "@/server/platform/auth";
+import { ok } from "@/server/platform/http";
+import type { FullOrder } from "@/server/services/orders";
+import { userClient } from "@/server/platform/supabase";
 
 interface SavedDesign { id: string; name: string; score: number; approved: boolean; updated_at: string; config: Config; design: Design; products: { slug: string; name: string } | null }
 export default async function Account() {

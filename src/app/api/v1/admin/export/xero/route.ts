@@ -1,9 +1,9 @@
-import { requireAdmin } from "@/server/auth";
-import { ok, route } from "@/server/http";
-import { londonRange } from "@/server/dates";
-import type { FullOrder } from "@/server/orders";
-import { serviceClient } from "@/server/supabase";
-import { xeroCsv } from "@/server/xero";
+import { requireAdmin } from "@/server/platform/auth";
+import { ok, route } from "@/server/platform/http";
+import { londonRange } from "@/lib/london-dates";
+import type { FullOrder } from "@/server/services/orders";
+import { serviceClient } from "@/server/platform/supabase";
+import { xeroCsv } from "@/server/documents/xero";
 export const GET = route(async (req) => {
   await requireAdmin();
   const q = new URL(req.url).searchParams, r = londonRange(q.get("from"), q.get("to")), all: FullOrder[] = [];

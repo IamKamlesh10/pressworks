@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { validateConfig } from "@/core/pricing";
-import { substrateOf } from "@/core/scene";
+import { validateConfig } from "@/core/orders/pricing";
+import { substrateOf } from "@/core/design/scene";
 import { configSchema, designSchema } from "@/core/types";
-import { requireUser } from "@/server/auth";
-import { getProduct } from "@/server/catalogue";
-import { HttpError, route } from "@/server/http";
-import { loadArtwork, printableScenes, proofPng } from "@/server/render";
+import { requireUser } from "@/server/platform/auth";
+import { getProduct } from "@/server/services/catalogue";
+import { HttpError, route } from "@/server/platform/http";
+import { loadArtwork, printableScenes, proofPng } from "@/server/documents/render";
 /** What the proof of an uploaded file will look like, before ordering. */
 export const POST = route(async (req) => {
   const user = await requireUser(), b = z.object({ product: z.string(), config: configSchema, design: designSchema }).parse(await req.json());

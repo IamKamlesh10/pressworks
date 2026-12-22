@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { HttpError, route } from "@/server/http";
-import { userClient } from "@/server/supabase";
+import { HttpError, route } from "@/server/platform/http";
+import { userClient } from "@/server/platform/supabase";
 
 export const POST = route(async (req) => {
   const { email, password } = z.object({ email: z.email("Enter a valid email address."), password: z.string().min(1, "Enter your password.") }).parse(await req.json());

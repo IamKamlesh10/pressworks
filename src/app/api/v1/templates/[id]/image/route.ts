@@ -1,8 +1,8 @@
-import { buildScene, sceneToSvg, substrateOf } from "@/core/scene";
-import { defaultConfig } from "@/core/pricing";
-import { getCatalogue } from "@/server/catalogue";
-import { HttpError, route } from "@/server/http";
-import { serverFonts } from "@/server/render";
+import { buildScene, sceneToSvg, substrateOf } from "@/core/design/scene";
+import { defaultConfig } from "@/core/orders/pricing";
+import { getCatalogue } from "@/server/services/catalogue";
+import { HttpError, route } from "@/server/platform/http";
+import { serverFonts } from "@/server/documents/render";
 /** Artwork from the real engine, used for tiles and the gallery. */
 export const GET = route<{ id: string }>(async (_r, { id }) => {
   const c = await getCatalogue(), t = c.templates.find((x) => x.id === id), p = c.products.find((x) => x.id === t?.productId);

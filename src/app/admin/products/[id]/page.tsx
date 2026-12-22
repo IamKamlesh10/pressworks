@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionButton } from "@/components/actions";
-import { ProductEditor } from "@/components/product-editor";
+import { ActionButton } from "@/components/ui/actions";
+import { ProductEditor } from "@/components/admin/product-editor";
 import { pricingSchema, printSchema, specSchema, type Product } from "@/core/types";
-import { toProduct, toTemplate } from "@/server/catalogue";
-import { ok } from "@/server/http";
-import { userClient } from "@/server/supabase";
+import { toProduct, toTemplate } from "@/server/services/catalogue";
+import { ok } from "@/server/platform/http";
+import { userClient } from "@/server/platform/supabase";
 const blank = (): Product => ({ id: "", slug: "", name: "", summary: "", divisionId: "", active: false, spec: specSchema.parse({ longMm: { min: 50, max: 300 }, shortMm: { min: 50, max: 300 }, presets: [{ label: "Standard", w: 100, h: 100 }], shapes: ["rect"], materials: [{ id: "standard", label: "Standard" }], finishes: [{ id: "none", label: "None" }], quantity: { min: 1, max: 1000, default: 10 } }), pricing: pricingSchema.parse({ setupPence: 500, basePence: 50, areaPencePerCm2: 0.5, tiers: [{ min: 100, percent: 10 }] }), print: printSchema.parse({ bleedMm: 3, safeMm: 4, dpi: 300 }) });
 export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ division?: string }> }) {
   const { id } = await params, { division } = await searchParams, db = await userClient();

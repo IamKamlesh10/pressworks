@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { currentUser } from "@/server/auth";
+import { currentUser } from "@/server/platform/auth";
 export const metadata = { title: "Production" };
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();

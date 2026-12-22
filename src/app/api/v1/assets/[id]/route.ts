@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { inspect, MAX_UPLOAD, MIME, readObject, signedUrl, type Asset } from "@/server/assets";
-import { requireUser } from "@/server/auth";
-import { HttpError, ok, route } from "@/server/http";
-import { serviceClient } from "@/server/supabase";
+import { inspect, MAX_UPLOAD, MIME, readObject, signedUrl, type Asset } from "@/server/services/assets";
+import { requireUser } from "@/server/platform/auth";
+import { HttpError, ok, route } from "@/server/platform/http";
+import { serviceClient } from "@/server/platform/supabase";
 
 async function find(id: string) {
   const user = await requireUser(), a = ok(await serviceClient().from("assets").select("*").eq("id", id).single()) as Asset;

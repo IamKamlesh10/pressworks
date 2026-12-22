@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ActionButton } from "@/components/actions";
-import { day } from "@/components/status";
-import { currentUser, type Profile } from "@/server/auth";
-import { ok } from "@/server/http";
-import { userClient } from "@/server/supabase";
+import { ActionButton } from "@/components/ui/actions";
+import { day } from "@/components/ui/status";
+import { currentUser, type Profile } from "@/server/platform/auth";
+import { ok } from "@/server/platform/http";
+import { userClient } from "@/server/platform/supabase";
 export default async function Users({ searchParams }: { searchParams: Promise<{ q?: string; page?: string }> }) {
   const f = await searchParams, me = (await currentUser())!, page = Math.max(1, Math.floor(Number(f.page)) || 1), term = f.q?.trim().replace(/[^\p{L}\p{N}@._+' -]/gu, "").slice(0, 80);
   let q = (await userClient()).from("profiles").select("*, orders(count)", { count: "exact" });

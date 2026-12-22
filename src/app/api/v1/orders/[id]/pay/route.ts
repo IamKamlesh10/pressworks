@@ -1,6 +1,6 @@
-import { requireUser } from "@/server/auth";
-import { route } from "@/server/http";
-import { payTest, startPayment } from "@/server/payments";
+import { requireUser } from "@/server/platform/auth";
+import { route } from "@/server/platform/http";
+import { payTest, startPayment } from "@/server/services/payments";
 export const maxDuration = 300;
 export const POST = route<{ id: string }>(async (req, { id }) => {
   const user = await requireUser();

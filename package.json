@@ -11,8 +11,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "node --env-file=.env.local tests/browser.mjs",
-    "test:api": "node --env-file=.env.local tests/api.mjs"
+    "test:e2e": "node --env-file=.env.local tests/e2e/journeys.mjs",
+    "test:api": "node --env-file=.env.local tests/api/orders.mjs"
   },
   "dependencies": {
     "@hyzyla/pdfium": "^3.0.1",

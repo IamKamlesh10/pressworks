@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ActionButton } from "@/components/actions";
-import { NewDivision } from "@/components/product-editor";
-import { ok } from "@/server/http";
-import { userClient } from "@/server/supabase";
+import { ActionButton } from "@/components/ui/actions";
+import { NewDivision } from "@/components/admin/product-editor";
+import { ok } from "@/server/platform/http";
+import { userClient } from "@/server/platform/supabase";
 export default async function Products() {
   const divisions = ok(await (await userClient()).from("divisions").select("*, products(id, name, slug, active, position, templates(count))").order("position"));
   return (

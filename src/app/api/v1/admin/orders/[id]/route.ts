@@ -1,10 +1,10 @@
 import { after } from "next/server";
 import { z } from "zod";
 import { STAGES } from "@/core/types";
-import { requireAdmin } from "@/server/auth";
-import { HttpError, ok, route } from "@/server/http";
-import { generateFiles, getOrder, moveStage } from "@/server/orders";
-import { serviceClient } from "@/server/supabase";
+import { requireAdmin } from "@/server/platform/auth";
+import { HttpError, ok, route } from "@/server/platform/http";
+import { generateFiles, getOrder, moveStage } from "@/server/services/orders";
+import { serviceClient } from "@/server/platform/supabase";
 export const maxDuration = 300;
 const body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("move"), to: z.enum(STAGES), note: z.string().trim().max(500).default("") }),

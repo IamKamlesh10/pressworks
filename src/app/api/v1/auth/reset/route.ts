@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { requireUser } from "@/server/auth";
-import { HttpError, route } from "@/server/http";
-import { userClient } from "@/server/supabase";
+import { requireUser } from "@/server/platform/auth";
+import { HttpError, route } from "@/server/platform/http";
+import { userClient } from "@/server/platform/supabase";
 
 export const POST = route(async (req) => {
   await requireUser();

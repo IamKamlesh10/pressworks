@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionButton, AutoRefresh } from "@/components/actions";
-import { ProofHistory, ProofImage, Spec } from "@/components/proofs";
-import { StageControls } from "@/components/stage-controls";
-import { FilesTag, Pipeline, when } from "@/components/status";
-import { money } from "@/core/pricing";
-import { ok } from "@/server/http";
-import { itemRows, readOrder } from "@/server/order-page";
-import { userClient } from "@/server/supabase";
+import { ActionButton, AutoRefresh } from "@/components/ui/actions";
+import { ProofHistory, ProofImage, Spec } from "@/components/orders/proofs";
+import { StageControls } from "@/components/admin/stage-controls";
+import { FilesTag, Pipeline, when } from "@/components/ui/status";
+import { money } from "@/core/orders/pricing";
+import { ok } from "@/server/platform/http";
+import { itemRows, readOrder } from "@/server/services/order-details";
+import { userClient } from "@/server/platform/supabase";
 
 const size = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 interface PrintFile { id: string; kind: string; name: string; size_bytes: number }

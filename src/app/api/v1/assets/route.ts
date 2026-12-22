@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { kindFromName, MAX_UPLOAD } from "@/server/assets";
-import { requireUser } from "@/server/auth";
-import { ok, route } from "@/server/http";
-import { getOrderFor } from "@/server/orders";
-import { serviceClient } from "@/server/supabase";
+import { kindFromName, MAX_UPLOAD } from "@/server/services/assets";
+import { requireUser } from "@/server/platform/auth";
+import { ok, route } from "@/server/platform/http";
+import { getOrderFor } from "@/server/services/orders";
+import { serviceClient } from "@/server/platform/supabase";
 
 /** Step 1 of an upload: hands back a one-time URL so the file goes straight to storage, not through this server. */
 export const POST = route(async (req) => {

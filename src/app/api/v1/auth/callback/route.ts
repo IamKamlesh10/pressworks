@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { env } from "@/server/env";
-import { route } from "@/server/http";
-import { userClient } from "@/server/supabase";
+import { env } from "@/server/platform/env";
+import { route } from "@/server/platform/http";
+import { userClient } from "@/server/platform/supabase";
 
 /** Landing point for confirmation and password-reset emails. */
 export const GET = route(async (req) => {
