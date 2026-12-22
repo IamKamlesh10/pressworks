@@ -53,8 +53,13 @@ export default async function Account() {
     <div className="wrap grid gap-14 py-10">
       <header className="grid gap-5 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <h1 className="text-5xl sm:text-6xl">
-            Hello{user.full_name ? `, ${user.full_name.split(" ")[0]}` : ""}
+          <h1 className="text-4xl sm:text-4xl">
+            Hello
+            {user.full_name && (
+              <>
+                , <em>{user.full_name.split(" ")[0]}</em>
+              </>
+            )}
           </h1>
           <p className="mt-3 text-lg text-muted">
             {waiting
@@ -79,11 +84,13 @@ export default async function Account() {
         </section>
       </header>
       <section>
-        <h2 className="mb-4 text-3xl">Active proofs</h2>
+        <h2 className="mb-4 text-2xl">
+          Active <em>proofs</em>
+        </h2>
         {active.length ? (
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {active.map(({ o, p }) => (
-              <li key={o.id} className="panel">
+              <li key={o.id} className="panel overflow-hidden">
                 <Link href={`/account/orders/${o.id}`} className="tile block">
                   <div className="grid h-52 place-items-center bg-tint p-7">
                     <img
@@ -111,7 +118,9 @@ export default async function Account() {
         )}
       </section>
       <section>
-        <h2 className="mb-4 text-3xl">Orders</h2>
+        <h2 className="mb-4 text-2xl">
+          Your <em>orders</em>
+        </h2>
         {orders.length ? (
           <ul className="border-b border-line">
             {orders.map((x) => {
@@ -169,7 +178,9 @@ export default async function Account() {
         )}
       </section>
       <section>
-        <h2 className="mb-4 text-3xl">Saved designs</h2>
+        <h2 className="mb-4 text-2xl">
+          Saved <em>designs</em>
+        </h2>
         {designs.length ? (
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {designs.map((x) => (

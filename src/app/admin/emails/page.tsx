@@ -19,7 +19,7 @@ export default async function Emails() {
   );
   return (
     <div className="wrap py-8">
-      <h1 className="mb-2 text-5xl">Emails</h1>
+      <h1 className="mb-2 text-4xl">Emails</h1>
       <p className="mb-6 text-muted">The latest 100 notifications to customers.</p>
       {list.length ? (
         <ul className="panel px-5">
@@ -31,12 +31,12 @@ export default async function Emails() {
                   <span className="text-muted">
                     to {m.recipient}, {when(m.created_at)}.
                   </span>{" "}
-                  <span className={m.status === "failed" ? "font-semibold text-accent-dark" : ""}>
+                  <span className={m.status === "failed" ? "font-semibold text-danger" : ""}>
                     {STATUS[m.status]}
                   </span>
                 </summary>
                 <p className="mt-2 whitespace-pre-line border-l-2 border-line pl-4">{m.body}</p>
-                {m.error && <p className="mt-2 text-accent-dark">{m.error}</p>}
+                {m.error && <p className="mt-2 text-danger">{m.error}</p>}
                 {m.order_id && (
                   <Link
                     className="link mt-2 inline-block text-sm"

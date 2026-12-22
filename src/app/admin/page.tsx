@@ -74,15 +74,15 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Q> 
   };
   return (
     <div className="wrap py-8">
-      <h1 className="mb-6 text-5xl">{archived ? "Archive" : "Jobs"}</h1>
+      <h1 className="mb-6 text-4xl">{archived ? "Archive" : "Jobs"}</h1>
       {!archived && (
-        <ul className="mb-6 grid grid-cols-3 gap-px border border-line bg-line lg:grid-cols-6">
+        <ul className="mb-6 grid grid-cols-3 gap-3 lg:grid-cols-6">
           {counts.map(([s, n]) => (
             <li key={s}>
               <Link
                 aria-current={stage === s ? "true" : undefined}
                 href={link({ stage: stage === s ? undefined : s })}
-                className={`block p-3 sm:p-4 ${stage === s ? "bg-ink text-white" : "bg-sheet hover:bg-white"}`}
+                className={`panel block p-3 sm:p-4 ${stage === s ? "border-accent bg-accent text-white" : "hover:border-accent"}`}
               >
                 <span className="block font-head text-3xl font-bold tabular-nums">{n}</span>
                 <span className="text-sm">{STAGE_NAME[s]}</span>
@@ -156,13 +156,13 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Q> 
       {orders.length ? (
         <div className="panel overflow-x-auto">
           <table className="w-full min-w-[860px] text-left">
-            <thead className="border-b border-ink text-sm">
+            <thead className="eyebrow border-b border-line text-muted">
               <tr>
                 {["Order", "Customer", "Job", "Stage", "Proof", "Print files", "Total"].map((h) => (
                   <th
                     key={h}
                     scope="col"
-                    className={`px-4 py-2.5 ${h === "Total" ? "text-right" : ""}`}
+                    className={`px-4 py-3 font-normal ${h === "Total" ? "text-right" : ""}`}
                   >
                     {h}
                   </th>

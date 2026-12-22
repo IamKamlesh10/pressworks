@@ -14,7 +14,7 @@ export default async function Products() {
   );
   return (
     <div className="wrap py-8">
-      <h1 className="mb-2 text-5xl">Products</h1>
+      <h1 className="mb-2 text-4xl">Products</h1>
       <p className="mb-8 max-w-2xl text-muted">
         Each product covers every size and option through its settings, so there is never one entry
         per size. New divisions and products need no code.

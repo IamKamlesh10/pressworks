@@ -24,7 +24,7 @@ export function ArtworkView({ props, editor, actions }: PanelProps) {
         </button>
         <button
           type="button"
-          className={`btn btn-sm ${proof ? "bg-ink text-white" : ""}`}
+          className={`btn btn-sm ${proof ? "border-accent bg-accent text-white" : ""}`}
           aria-pressed={proof}
           onClick={() => {
             setProof(!proof);
@@ -79,7 +79,7 @@ export function ArtworkView({ props, editor, actions }: PanelProps) {
         </span>
         {!proof && !design.upload && (
           <span className="flex items-center gap-2">
-            <span aria-hidden className="w-6 border-t-2 border-dashed border-accent" /> Print area.
+            <span aria-hidden className="w-6 border-t-2 border-dashed border-danger" /> Print area.
             Items stay inside it.
           </span>
         )}

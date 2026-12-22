@@ -1,19 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-base: #eceeec;
-  --color-sheet: #fbfcfb;
-  --color-ink: #16181a;
-  --color-muted: #565b5c;
-  --color-line: #cdd1ce;
-  --color-accent: #d0321a;
-  --color-accent-dark: #a92512;
-  --color-tint: #dfe4e2;
-  --color-good: #1d6b45;
-  --color-warn: #8a5300;
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
-  --font-head: var(--font-jost), "Futura", ui-sans-serif, sans-serif;
-  --radius-sm: 3px;
+  --color-base: #f5f0e8;
+  --color-sheet: #fffcf5;
+  --color-ink: #0f1713;
+  --color-muted: #55605a;
+  --color-line: #dcd9cd;
+  --color-accent: #3f6b54;
+  --color-accent-dark: #30543f;
+  --color-tint: #e9eee5;
+  --color-edge: #7f897f;
+  --color-good: #3f6b54;
+  --color-warn: #7d5200;
+  --color-danger: #b3261e;
+  --color-notice: #cd8a4b;
+  --color-notice-dark: #8f5a24;
+  --color-chart: #3f6b54;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-head: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --radius-sm: 8px;
 }
 @layer base {
   html {
@@ -31,9 +38,16 @@
   h3 {
     font-family: var(--font-head);
     font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
     text-wrap: balance;
+  }
+  /* The one flourish: a word or two of a heading in green serif italic. */
+  :is(h1, h2, h3) em {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--color-accent);
   }
   button,
   select,
@@ -60,24 +74,23 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 44px;
-    padding: 0.55rem 1.15rem;
+    padding: 0.55rem 1.35rem;
+    font-family: var(--font-head);
+    font-size: 0.95rem;
     font-weight: 600;
-    border-radius: 3px;
-    border: 1px solid var(--color-ink);
-    background: transparent;
+    border-radius: 999px;
+    border: 1px solid rgb(63 107 84 / 0.35);
+    background: var(--color-sheet);
     color: var(--color-ink);
     text-align: center;
     transition:
       background 0.15s,
-      color 0.15s,
-      transform 0.15s;
+      border-color 0.15s,
+      color 0.15s;
   }
   .btn:hover:not(:disabled) {
-    background: var(--color-ink);
-    color: white;
-  }
-  .btn:active:not(:disabled) {
-    transform: translateY(1px);
+    border-color: var(--color-accent);
+    background: var(--color-tint);
   }
   .btn:disabled {
     opacity: 0.5;
@@ -90,10 +103,11 @@
   .btn-primary:hover:not(:disabled) {
     background: var(--color-accent-dark);
     border-color: var(--color-accent-dark);
+    color: white;
   }
   .btn-sm {
     min-height: 36px;
-    padding: 0.3rem 0.75rem;
+    padding: 0.3rem 0.95rem;
     font-size: 0.875rem;
   }
   .field {
@@ -102,12 +116,12 @@
     min-height: 44px;
     padding: 0.5rem 0.7rem;
     background: white;
-    border: 1px solid #8b918f;
-    border-radius: 3px;
+    border: 1px solid var(--color-edge);
+    border-radius: 10px;
     font-size: 1rem;
   }
   .field[aria-invalid="true"] {
-    border-color: var(--color-accent);
+    border-color: var(--color-danger);
   }
   .label {
     display: block;
@@ -118,7 +132,14 @@
   .panel {
     background: var(--color-sheet);
     border: 1px solid var(--color-line);
-    border-radius: 3px;
+    border-radius: 16px;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
   .link {
     text-decoration: underline;
@@ -134,34 +155,12 @@
     margin-inline: auto;
     padding-inline: clamp(1rem, 4vw, 2.5rem);
   }
-  /* Trim marks: the corners a printer cuts to. Used only around artwork. */
-  .trim {
-    position: relative;
-  }
-  .trim::before {
-    content: "";
-    position: absolute;
-    inset: -14px;
-    pointer-events: none;
-    transition: inset 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    --c: var(--color-ink);
-    background:
-      linear-gradient(var(--c), var(--c)) 14px 0/1px 10px,
-      linear-gradient(var(--c), var(--c)) 0 14px/10px 1px,
-      linear-gradient(var(--c), var(--c)) calc(100% - 14px) 0/1px 10px,
-      linear-gradient(var(--c), var(--c)) 100% 14px/10px 1px,
-      linear-gradient(var(--c), var(--c)) 14px 100%/1px 10px,
-      linear-gradient(var(--c), var(--c)) 0 calc(100% - 14px) / 10px 1px,
-      linear-gradient(var(--c), var(--c)) calc(100% - 14px) 100%/1px 10px,
-      linear-gradient(var(--c), var(--c)) 100% calc(100% - 14px) / 10px 1px;
-    background-repeat: no-repeat;
-  }
   .art {
     transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-    filter: drop-shadow(0 1px 1px rgb(22 24 26 / 0.18)) drop-shadow(0 8px 16px rgb(22 24 26 / 0.12));
+    filter: drop-shadow(0 4px 10px rgb(15 23 19 / 0.12));
   }
   .tile:hover .art {
-    transform: translateY(-5px) rotate(-1deg);
+    transform: translateY(-3px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -159,7 +159,7 @@ export function Checkout({ product: p, me }: { product: Product; me: Me | null }
             </div>
           ))}
         </dl>
-        <dl className="mt-3 border-t border-ink pt-3 tabular-nums">
+        <dl className="mt-3 border-t border-line pt-3 tabular-nums">
           {(
             [
               ["Printing", x.net - x.setupNet + x.discountNet],
@@ -182,7 +182,7 @@ export function Checkout({ product: p, me }: { product: Product; me: Me | null }
           </div>
         </dl>
         {error.map((e) => (
-          <p key={e} role="alert" className="mt-3 font-semibold text-accent-dark">
+          <p key={e} role="alert" className="mt-3 font-semibold text-danger">
             {e}
           </p>
         ))}

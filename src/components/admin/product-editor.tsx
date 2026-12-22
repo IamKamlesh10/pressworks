@@ -404,7 +404,7 @@ export function ProductEditor({ product, divisionId }: { product: Product; divis
         {msg && (
           <p
             role={msg.ok ? "status" : "alert"}
-            className={`font-semibold ${msg.ok ? "text-good" : "text-accent-dark"}`}
+            className={`font-semibold ${msg.ok ? "text-good" : "text-danger"}`}
           >
             {msg.text}
           </p>
@@ -452,7 +452,7 @@ export function NewDivision() {
           <input id="ds" name="summary" className="field" maxLength={200} />
         </div>
         {msg && (
-          <p role="alert" className="font-semibold text-accent-dark">
+          <p role="alert" className="font-semibold text-danger">
             {msg}
           </p>
         )}

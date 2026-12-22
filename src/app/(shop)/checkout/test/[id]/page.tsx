@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <div className="wrap grid place-items-center py-16">
       <div className="panel w-full max-w-md p-7">
         <h1 className="text-4xl">Test payment</h1>
-        <p className="my-4 border-l-4 border-[#f3a712] bg-white p-3">
+        <p className="my-4 border-l-4 border-notice bg-white p-3">
           This site is in test mode. No card is needed and no money is taken.
         </p>
         <p className="flex justify-between border-y border-line py-3">

@@ -233,7 +233,7 @@ export function Inspector({
         </button>
         <button
           type="button"
-          className="btn btn-sm ml-auto border-accent text-accent-dark"
+          className="btn btn-sm ml-auto border-danger text-danger"
           onClick={remove}
         >
           Delete

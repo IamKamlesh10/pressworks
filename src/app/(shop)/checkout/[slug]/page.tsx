@@ -10,7 +10,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!product) notFound();
   return (
     <div className="wrap py-10">
-      <h1 className="mb-8 text-5xl">Checkout</h1>
+      <h1 className="mb-8 text-4xl">Checkout</h1>
       <Checkout
         product={product}
         me={me && { full_name: me.full_name, company: me.company, address: me.address }}

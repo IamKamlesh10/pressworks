@@ -52,7 +52,7 @@ export function ActionButton({
         {state.busy ? busy : children}
       </button>
       {state.error && (
-        <span role="alert" className="max-w-xs text-sm text-accent-dark">
+        <span role="alert" className="max-w-xs text-sm text-danger">
           {state.error}
         </span>
       )}

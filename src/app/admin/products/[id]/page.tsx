@@ -45,7 +45,7 @@ export default async function Page({
     if (!division) notFound();
     return (
       <div className="wrap py-8">
-        <h1 className="mb-6 text-5xl">New product</h1>
+        <h1 className="mb-6 text-4xl">New product</h1>
         <ProductEditor product={blank()} divisionId={division} />
       </div>
     );
@@ -63,7 +63,7 @@ export default async function Page({
           Products
         </Link>
       </p>
-      <h1 className="mb-6 text-5xl">{p.name}</h1>
+      <h1 className="mb-6 text-4xl">{p.name}</h1>
       <ProductEditor product={p} />
       <section className="mt-12">
         <h2 className="mb-2 text-3xl">Templates</h2>

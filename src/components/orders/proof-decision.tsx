@@ -89,7 +89,7 @@ export function ProofDecision({
         </>
       )}
       {error && (
-        <p role="alert" className="font-semibold text-accent-dark">
+        <p role="alert" className="font-semibold text-danger">
           {error}
         </p>
       )}

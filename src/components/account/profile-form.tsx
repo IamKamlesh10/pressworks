@@ -57,7 +57,7 @@ export function ProfileForm({
         {F("postcode", "Postcode", me.address.postcode, 10)}
       </div>
       {state.error && (
-        <p role="alert" className="font-semibold text-accent-dark">
+        <p role="alert" className="font-semibold text-danger">
           {state.error}
         </p>
       )}

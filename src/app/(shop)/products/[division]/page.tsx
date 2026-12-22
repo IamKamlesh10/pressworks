@@ -22,7 +22,7 @@ export default async function Division(props: P) {
     products = c.products.filter((p) => p.divisionId === d.id);
   return (
     <div className="wrap py-12">
-      <h1 className="text-5xl sm:text-7xl">{d.name}</h1>
+      <h1 className="text-4xl sm:text-4xl">{d.name}</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">{d.summary}</p>
       <ul className="mt-10 grid gap-8">
         {products.map((p) => {
@@ -34,7 +34,7 @@ export default async function Division(props: P) {
               key={p.id}
               className="panel tile grid items-center gap-6 p-6 md:grid-cols-[1.2fr_1fr] md:p-9"
             >
-              <div className="flex min-h-48 items-center justify-center gap-8 bg-tint p-8">
+              <div className="flex min-h-48 items-center justify-center gap-8 rounded-xl bg-tint p-8">
                 {ts.slice(0, 2).map((t, i) => (
                   <TemplateArt
                     key={t.id}
@@ -44,7 +44,7 @@ export default async function Division(props: P) {
                 ))}
               </div>
               <div>
-                <h2 className="text-3xl">{p.name}</h2>
+                <h2 className="text-2xl">{p.name}</h2>
                 <p className="my-3 text-muted">{p.summary}</p>
                 <p>
                   {cfg.quantity} at {cfg.widthMm} × {cfg.heightMm} mm:{" "}

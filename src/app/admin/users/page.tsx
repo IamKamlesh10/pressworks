@@ -28,7 +28,7 @@ export default async function Users({
     total = res.count ?? 0;
   return (
     <div className="wrap py-8">
-      <h1 className="mb-6 text-5xl">Users</h1>
+      <h1 className="mb-6 text-4xl">Users</h1>
       <form className="mb-5 flex max-w-md items-end gap-3">
         <div className="flex-1">
           <label className="label" htmlFor="q">
@@ -41,7 +41,7 @@ export default async function Users({
       {users.length ? (
         <div className="panel overflow-x-auto">
           <table className="w-full min-w-[760px] text-left">
-            <thead className="border-b border-ink text-sm">
+            <thead className="eyebrow border-b border-line text-muted [&_th]:font-normal">
               <tr>
                 {["Person", "Company", "Joined", "Orders", "Access", ""].map((h) => (
                   <th key={h} scope="col" className="px-4 py-2.5">
@@ -66,7 +66,7 @@ export default async function Users({
                   </td>
                   <td className="px-4 py-3">
                     {u.suspended ? (
-                      <strong className="text-accent-dark">Suspended</strong>
+                      <strong className="text-danger">Suspended</strong>
                     ) : u.role === "admin" ? (
                       <strong>Administrator</strong>
                     ) : (

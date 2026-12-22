@@ -55,7 +55,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           </Link>
         </p>
         <div className="mb-5 flex flex-wrap items-baseline gap-x-5">
-          <h1 className="text-5xl">{o.number}</h1>
+          <h1 className="text-4xl">{o.number}</h1>
           <p className="text-lg text-muted">
             {item.quantity.toLocaleString("en-GB")} × {item.description}
           </p>
@@ -74,7 +74,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
               <p>Making the files now. This page updates by itself.</p>
             )}
             {o.files_status === "failed" && (
-              <p role="alert" className="mb-3 text-accent-dark">
+              <p role="alert" className="mb-3 text-danger">
                 The files could not be made: {o.files_error}
               </p>
             )}
@@ -118,7 +118,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                   {shown.status === "approved" && ", approved"}
                 </h2>
                 {shown.notes.map((n) => (
-                  <p key={n} className="mt-3 border-l-4 border-[#f3a712] bg-white p-3">
+                  <p key={n} className="mt-3 border-l-4 border-notice bg-white p-3">
                     {n}
                   </p>
                 ))}

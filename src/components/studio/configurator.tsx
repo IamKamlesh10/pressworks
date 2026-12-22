@@ -39,8 +39,8 @@ export function ConfigFields({
   const round = c.shape === "ellipse",
     portrait = c.heightMm > c.widthMm;
   const choice = "min-h-11 rounded-sm border px-3 py-1.5 text-sm font-semibold";
-  const on = "border-ink bg-ink text-white",
-    off = "border-[#8b918f] bg-white hover:border-ink";
+  const on = "border-accent bg-accent text-white",
+    off = "border-edge bg-white hover:border-accent";
   return (
     <div className="grid gap-5">
       <fieldset>
@@ -206,7 +206,7 @@ export function PriceBox({
   const errors = validateConfig(p.spec, c);
   if (errors.length)
     return (
-      <div role="alert" className="border-l-4 border-accent bg-white p-4">
+      <div role="alert" className="border-l-4 border-danger bg-white p-4">
         <p className="font-semibold">This cannot be priced yet</p>
         <ul className="text-sm">
           {errors.map((e) => (
@@ -222,13 +222,13 @@ export function PriceBox({
         <p>
           <span
             key={x.total}
-            className="block font-head text-5xl font-bold tracking-tight tabular-nums"
+            className="block font-head text-4xl font-bold tracking-tight tabular-nums"
           >
             {money(x.total)}
           </span>
           <span className="text-sm text-muted">including {money(x.vat)} VAT and UK delivery</span>
         </p>
-        <p className="text-right">
+        <p className="ml-auto text-right">
           <strong className="tabular-nums">{unitMoney(x.unitGross)}</strong> each
           {x.discountPercent > 0 && (
             <span className="block text-sm font-semibold text-good">
@@ -281,11 +281,18 @@ export function SizeDrawing({
           rx={w / 2}
           ry={h / 2}
           fill={bare}
-          stroke="#16181a"
+          stroke="var(--color-ink)"
           strokeWidth={k / 500}
         />
       ) : (
-        <rect width={w} height={h} rx={r} fill={bare} stroke="#16181a" strokeWidth={k / 500} />
+        <rect
+          width={w}
+          height={h}
+          rx={r}
+          fill={bare}
+          stroke="var(--color-ink)"
+          strokeWidth={k / 500}
+        />
       )}
       {sample && (
         <image
@@ -296,12 +303,12 @@ export function SizeDrawing({
           height={same ? h : h * 0.72}
         />
       )}
-      <g stroke="#565b5c" strokeWidth={k / 500}>
+      <g stroke="var(--color-muted)" strokeWidth={k / 500}>
         <path
           d={`M0 ${-pad * 0.35}H${w}M0 ${-pad * 0.5}v${pad * 0.3}M${w} ${-pad * 0.5}v${pad * 0.3}M${-pad * 0.35} 0V${h}M${-pad * 0.5} 0h${pad * 0.3}M${-pad * 0.5} ${h}h${pad * 0.3}`}
         />
       </g>
-      <g fontSize={f} fill="#16181a" textAnchor="middle" fontWeight="600">
+      <g fontSize={f} fill="var(--color-ink)" textAnchor="middle" fontWeight="600">
         <text x={w / 2} y={-pad * 0.55}>
           {c.widthMm || "?"} mm
         </text>

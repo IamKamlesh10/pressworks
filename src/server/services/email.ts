@@ -20,7 +20,7 @@ export async function notify(m: {
     error: string | null = null;
   if (env.smtpUrl) {
     try {
-      const html = `<div style="font:16px/1.5 Helvetica,Arial,sans-serif;color:#16181a;max-width:520px"><p style="font-weight:700">Pressworks</p>${m.lines.map((l) => `<p>${esc(l)}</p>`).join("")}${url ? `<p><a href="${esc(url)}" style="display:inline-block;background:#d4351c;color:#fff;padding:12px 20px;text-decoration:none;font-weight:700">${esc(m.link!.label)}</a></p>` : ""}</div>`;
+      const html = `<div style="font:16px/1.5 Inter,Helvetica,Arial,sans-serif;color:#0f1713;max-width:520px"><p style="font-weight:700">Pressworks</p>${m.lines.map((l) => `<p>${esc(l)}</p>`).join("")}${url ? `<p><a href="${esc(url)}" style="display:inline-block;border-radius:999px;background:#3f6b54;color:#fff;padding:12px 20px;text-decoration:none;font-weight:700">${esc(m.link!.label)}</a></p>` : ""}</div>`;
       await createTransport(env.smtpUrl, {
         connectionTimeout: 8000,
         socketTimeout: 10000,

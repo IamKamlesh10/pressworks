@@ -38,12 +38,14 @@ export default async function ProductPage(props: P) {
           {d.name}
         </Link>
       </p>
-      <h1 className="text-5xl sm:text-6xl">{p.name}</h1>
+      <h1 className="text-4xl sm:text-4xl">{p.name}</h1>
       <p className="mt-3 mb-8 max-w-xl text-lg text-muted">{p.summary}</p>
       <Calculator products={[p]} samples={ts} />
       {ts.length > 0 && (
         <section className="mt-16">
-          <h2 className="mb-8 text-3xl">Start from a template</h2>
+          <h2 className="mb-8 text-3xl">
+            Start from a <em>template</em>
+          </h2>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {ts.map((t) => (
               <li key={t.id}>
@@ -62,7 +64,9 @@ export default async function ProductPage(props: P) {
         </section>
       )}
       <section className="mt-16">
-        <h2 className="mb-4 text-3xl">Print details</h2>
+        <h2 className="mb-4 text-3xl">
+          Print <em>details</em>
+        </h2>
         <dl className="grid sm:grid-cols-2 sm:gap-x-12">
           {facts.map(([k, v]) => (
             <div key={k} className="flex justify-between gap-4 border-t border-line py-2.5">

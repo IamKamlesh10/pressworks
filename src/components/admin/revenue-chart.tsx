@@ -47,8 +47,8 @@ export function RevenueChart({ days }: { days: Day[] }) {
       >
         {Array.from({ length: Math.round(max / step) + 1 }, (_, i) => i * step).map((v) => (
           <g key={v}>
-            <line x1={L} x2={W} y1={y(v)} y2={y(v)} stroke="#cdd1ce" />
-            <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="12" fill="#565b5c">
+            <line x1={L} x2={W} y1={y(v)} y2={y(v)} stroke="var(--color-line)" />
+            <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="12" fill="var(--color-muted)">
               £{(v / 100).toLocaleString("en-GB")}
             </text>
           </g>
@@ -62,11 +62,11 @@ export function RevenueChart({ days }: { days: Day[] }) {
               {x.total > 0 && (
                 <path
                   d={`M${cx - bw / 2} ${y(0)}V${y(x.total) + r}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${y(0)}z`}
-                  fill={at === i ? "#16181a" : "#2f6690"}
+                  fill={at === i ? "var(--color-ink)" : "var(--color-chart)"}
                 />
               )}
               {i % every === 0 && (
-                <text x={cx} y={H - 6} textAnchor="middle" fontSize="12" fill="#565b5c">
+                <text x={cx} y={H - 6} textAnchor="middle" fontSize="12" fill="var(--color-muted)">
                   {name(x.day)}
                 </text>
               )}

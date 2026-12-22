@@ -40,8 +40,8 @@ export function AuthForm({ mode, next, notice }: { mode: Mode; next?: string; no
   return (
     <div className="wrap grid place-items-center py-16">
       <div className="w-full max-w-md">
-        <h1 className="mb-6 text-5xl">{c.title}</h1>
-        {notice && <p className="mb-5 border-l-4 border-ink bg-white p-3">{notice}</p>}
+        <h1 className="mb-6 text-4xl">{c.title}</h1>
+        {notice && <p className="mb-5 border-l-4 border-accent bg-tint p-3">{notice}</p>}
         {done ? (
           <p role="status" className="panel p-5">
             {done}
@@ -99,7 +99,7 @@ export function AuthForm({ mode, next, notice }: { mode: Mode; next?: string; no
               </div>
             )}
             {error && (
-              <p role="alert" className="font-semibold text-accent-dark">
+              <p role="alert" className="font-semibold text-danger">
                 {error}
               </p>
             )}

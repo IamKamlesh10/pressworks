@@ -36,7 +36,7 @@ export default async function Reports({
   return (
     <div className="wrap grid gap-8 py-8">
       <div className="flex flex-wrap items-end justify-between gap-5">
-        <h1 className="text-5xl">Reports</h1>
+        <h1 className="text-4xl">Reports</h1>
         <form className="flex flex-wrap items-end gap-3">
           <div>
             <label className="label" htmlFor="from">
@@ -53,15 +53,15 @@ export default async function Reports({
           <button className="btn btn-primary">Show</button>
         </form>
       </div>
-      <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
           ["Paid orders", d.orders.toLocaleString("en-GB")],
           ["Takings including VAT", money(d.total)],
           ["Net revenue", money(d.net)],
           ["Average order", money(d.orders ? d.total / d.orders : 0)],
         ].map(([k, v]) => (
-          <div key={k} className="bg-sheet p-4">
-            <dt className="text-sm text-muted">{k}</dt>
+          <div key={k} className="panel p-4">
+            <dt className="eyebrow mb-2 text-muted">{k}</dt>
             <dd className="font-head text-2xl font-bold sm:text-3xl">{v}</dd>
           </div>
         ))}
@@ -77,7 +77,7 @@ export default async function Reports({
       <section className="panel overflow-x-auto p-5">
         <h2 className="mb-3 text-2xl">Throughput by product family</h2>
         <table className="w-full min-w-[620px] text-left tabular-nums">
-          <thead className="text-sm">
+          <thead className="eyebrow text-muted [&_th]:font-normal">
             <tr>
               <th scope="col" className="py-2">
                 Family
@@ -106,7 +106,7 @@ export default async function Reports({
                   <span className="flex items-center gap-2">
                     <span
                       aria-hidden
-                      className="h-3.5 rounded-r-[4px] bg-[#2f6690]"
+                      className="h-3.5 rounded-r-[4px] bg-chart"
                       style={{ width: `${(f.net / most) * 65}%` }}
                     />
                     {money(f.net)}

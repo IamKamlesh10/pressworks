@@ -3,20 +3,55 @@ import localFont from "next/font/local";
 import { SiteFooter, SiteHeader } from "@/components/layout/site";
 import "./globals.css";
 
-const jost = localFont({
-  variable: "--font-jost",
+const grotesk = localFont({
+  variable: "--font-grotesk",
   display: "swap",
   src: [
-    { path: "../../public/fonts/jost-latin-600-normal.woff2", weight: "600" },
-    { path: "../../public/fonts/jost-latin-700-normal.woff2", weight: "700" },
+    {
+      path: "../../public/fonts/space-grotesk-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/space-grotesk-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/space-grotesk-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
   ],
 });
-const plex = localFont({
-  variable: "--font-plex",
+const inter = localFont({
+  variable: "--font-inter",
   display: "swap",
   src: [
-    { path: "../../public/fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400" },
-    { path: "../../public/fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600" },
+    { path: "../../public/fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/inter-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
+});
+const instrument = localFont({
+  variable: "--font-instrument",
+  display: "swap",
+  src: [
+    {
+      path: "../../public/fonts/instrument-serif-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+});
+const jetbrains = localFont({
+  variable: "--font-jetbrains",
+  display: "swap",
+  src: [
+    {
+      path: "../../public/fonts/jetbrains-mono-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
   ],
 });
 export const metadata: Metadata = {
@@ -27,11 +62,14 @@ export const metadata: Metadata = {
   description:
     "Set a size, design it in your browser, approve the proof. Six print workshops under one roof, priced instantly.",
 };
-export const viewport: Viewport = { themeColor: "#eceeec" };
+export const viewport: Viewport = { themeColor: "#f5f0e8" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${jost.variable} ${plex.variable}`}>
+    <html
+      lang="en-GB"
+      className={`${grotesk.variable} ${inter.variable} ${instrument.variable} ${jetbrains.variable}`}
+    >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

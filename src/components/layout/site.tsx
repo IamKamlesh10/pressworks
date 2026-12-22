@@ -4,10 +4,10 @@ import { SignOut } from "@/components/ui/actions";
 
 export async function SiteHeader() {
   const user = await currentUser();
-  const item = "whitespace-nowrap py-3 font-semibold hover:text-accent";
+  const item = "whitespace-nowrap py-2.5 font-head font-medium hover:text-accent";
   return (
-    <header className="border-b border-line bg-sheet">
-      <div className="wrap flex flex-wrap items-center gap-x-7">
+    <header className="border-b border-line">
+      <div className="wrap flex flex-wrap items-center gap-x-6 sm:py-3">
         <Link
           href="/"
           className="mr-auto flex items-center gap-2.5 py-3 font-head text-xl font-bold tracking-tight"
@@ -17,7 +17,7 @@ export async function SiteHeader() {
         </Link>
         <nav
           aria-label="Main"
-          className="order-3 -mx-4 flex w-[calc(100%+2rem)] gap-6 overflow-x-auto border-t border-line px-4 text-[.95rem] sm:order-none sm:mx-0 sm:w-auto sm:border-0 sm:px-0"
+          className="order-3 -mx-4 flex w-[calc(100%+2rem)] gap-6 overflow-x-auto border-t border-line px-4 text-[.95rem] sm:order-none sm:mx-0 sm:w-auto sm:rounded-full sm:border sm:bg-sheet sm:px-6"
         >
           <Link className={item} href="/#products">
             Products
@@ -43,7 +43,7 @@ export async function SiteHeader() {
             <Link className={item} href="/login">
               Sign in
             </Link>
-            <Link className="btn btn-sm hidden sm:inline-flex" href="/signup">
+            <Link className="btn btn-sm btn-primary hidden sm:inline-flex" href="/signup">
               Create account
             </Link>
           </div>

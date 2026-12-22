@@ -14,7 +14,7 @@ export function Readiness({ score }: { score: Score }) {
       <ul className="mt-2 grid gap-1 text-sm">
         {score.checks.map((c) => (
           <li key={c.label}>
-            <span className={c.ok ? "text-good" : "text-accent-dark"}>{c.ok ? "✓" : "✕"}</span>{" "}
+            <span className={c.ok ? "text-good" : "text-danger"}>{c.ok ? "✓" : "✕"}</span>{" "}
             <strong>{c.label}.</strong> {c.detail}
           </li>
         ))}

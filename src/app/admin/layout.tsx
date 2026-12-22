@@ -8,7 +8,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   if (user.role !== "admin") notFound();
   return (
     <>
-      <nav aria-label="Production" className="bg-ink text-white">
+      <nav aria-label="Production" className="border-b border-line bg-tint">
         <div className="wrap flex gap-6 overflow-x-auto">
           {[
             ["/admin", "Jobs"],
@@ -17,7 +17,11 @@ export default async function Layout({ children }: { children: React.ReactNode }
             ["/admin/users", "Users"],
             ["/admin/emails", "Emails"],
           ].map(([h, l]) => (
-            <Link key={h} href={h} className="py-3 font-semibold hover:text-[#ffb3a5]">
+            <Link
+              key={h}
+              href={h}
+              className="py-3 font-semibold font-head text-[.95rem] hover:text-accent"
+            >
               {l}
             </Link>
           ))}

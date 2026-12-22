@@ -33,7 +33,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
             My account
           </Link>
         </p>
-        <h1 className="text-5xl">{o.number}</h1>
+        <h1 className="text-4xl">{o.number}</h1>
         <p className="mt-2 mb-6 text-lg text-muted">{said}</p>
         <Pipeline stage={o.stage} />
       </header>
@@ -51,7 +51,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                   <p>Showing row 1 of {item.data_rows.length}. Every row was checked to fit.</p>
                 )}
                 {shown.notes.map((n) => (
-                  <p key={n} className="border-l-4 border-[#f3a712] bg-white p-3">
+                  <p key={n} className="border-l-4 border-notice bg-white p-3">
                     {n}
                   </p>
                 ))}

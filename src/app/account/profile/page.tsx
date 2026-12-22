@@ -10,7 +10,7 @@ export default async function Page() {
           My account
         </Link>
       </p>
-      <h1 className="mb-6 text-5xl">Profile</h1>
+      <h1 className="mb-6 text-4xl">Profile</h1>
       <ProfileForm
         me={{ full_name: u.full_name, company: u.company, phone: u.phone, address: u.address }}
       />

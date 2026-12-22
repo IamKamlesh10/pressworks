@@ -21,17 +21,18 @@ export const FILES_NAME: Record<Order["files_status"], string> = {
   ready: "Ready",
   failed: "Failed",
 };
-const box = "inline-block whitespace-nowrap rounded-sm px-2 py-0.5 text-sm font-semibold";
+const box =
+  "inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 font-head text-[.8rem] font-semibold";
 export const StageTag = ({ stage }: { stage: Stage }) => (
   <span
-    className={`${box} ${stage === "completed" ? "bg-good text-white" : stage === "proof" ? "bg-accent text-white" : stage === "quote" ? "border border-[#8b918f]" : "bg-ink text-white"}`}
+    className={`${box} ${stage === "completed" ? "border-good bg-good text-white" : stage === "proof" ? "border-notice-dark bg-notice-dark text-white" : stage === "quote" ? "border-edge" : "border-accent/30 bg-tint text-accent-dark"}`}
   >
     {STAGE_NAME[stage]}
   </span>
 );
 export const FilesTag = ({ status }: { status: Order["files_status"] }) => (
   <span
-    className={`font-semibold ${status === "ready" ? "text-good" : status === "failed" ? "text-accent-dark" : "text-muted"}`}
+    className={`font-semibold ${status === "ready" ? "text-good" : status === "failed" ? "text-danger" : "text-muted"}`}
   >
     <span aria-hidden>{{ ready: "✓", failed: "✕", locked: "–", generating: "…" }[status]} </span>
     {FILES_NAME[status]}
@@ -45,7 +46,7 @@ export function Pipeline({ stage }: { stage: Stage }) {
         <li
           key={s}
           aria-current={i === at ? "step" : undefined}
-          className={`border-t-4 pt-1.5 text-sm font-semibold ${i < at ? "border-ink" : i === at ? "border-accent text-accent-dark" : "border-line text-muted"}`}
+          className={`border-t-2 pt-2 text-sm font-semibold ${i < at ? "border-accent" : i === at ? "border-notice text-notice-dark" : "border-line text-muted"}`}
         >
           {STAGE_NAME[s]}
         </li>

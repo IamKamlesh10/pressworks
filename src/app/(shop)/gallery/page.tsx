@@ -16,7 +16,7 @@ export default async function Gallery({
     chosen = c.divisions.find((d) => d.slug === family);
   return (
     <div className="wrap py-12">
-      <h1 className="text-5xl sm:text-7xl">Gallery</h1>
+      <h1 className="text-4xl sm:text-4xl">Gallery</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">
         Sample jobs, drawn by the same engine that makes our print files. Pick one to use it as your
         starting point.
@@ -29,7 +29,7 @@ export default async function Gallery({
               key={d?.id ?? "all"}
               scroll={false}
               aria-current={on ? "page" : undefined}
-              className={`btn btn-sm ${on ? "bg-ink text-white" : ""}`}
+              className={`btn btn-sm ${on ? "border-accent bg-accent text-white" : ""}`}
               href={d ? `/gallery?family=${d.slug}` : "/gallery"}
             >
               {d?.name ?? "Everything"}
@@ -44,14 +44,14 @@ export default async function Gallery({
         return (
           ts.length > 0 && (
             <section key={d.id} className="mt-14">
-              <h2 className="mb-6 text-3xl">{d.name}</h2>
+              <h2 className="mb-6 text-2xl">{d.name}</h2>
               <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {ts.map((t) => {
                   const p = c.products.find((x) => x.id === t.productId)!;
                   return (
                     <li key={t.id}>
                       <Link className="tile block" href={`/studio/${p.slug}?template=${t.id}`}>
-                        <div className="grid h-72 place-items-center bg-tint p-10">
+                        <div className="grid h-72 place-items-center rounded-2xl bg-tint p-10">
                           <TemplateArt t={t} className="max-h-52 w-auto max-w-full" />
                         </div>
                         <p className="mt-3 font-semibold">{t.caption || t.name}</p>
