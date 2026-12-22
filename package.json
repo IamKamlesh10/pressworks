@@ -12,7 +12,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "node --env-file=.env.local tests/browser.mjs",
-    "seed": "node --env-file=.env.local scripts/seed.mjs",
     "test:api": "node --env-file=.env.local tests/api.mjs"
   },
   "dependencies": {
