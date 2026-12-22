@@ -9,7 +9,7 @@ export function ActionBar({ props, editor, actions }: PanelProps) {
     { msg, busy, save, submit, saveTemplate } = actions;
   const price = csv ? { ...config, quantity: csv.rows.length, variableData: true } : config;
   return (
-    <div className="z-10 grid gap-3 border-t border-line bg-sheet p-5 lg:sticky lg:bottom-0">
+    <div className="z-10 grid gap-3 border-t border-line bg-bar p-5 lg:sticky lg:bottom-0">
       {scene && scene.issues.length > 0 && !(design.elements.length === 0) && (
         <p role="alert" className="text-sm font-semibold text-danger">
           {scene.issues[0].message}

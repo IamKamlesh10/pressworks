@@ -17,6 +17,7 @@
   --color-notice-dark: #8f5a24;
   --color-chart: #3f6b54;
   --color-raised: #ffffff;
+  --color-bar: #fffcf5; /* solid, for bars that content scrolls under */
   /* Fills that carry white text, and the print limit on artwork: the same in both themes. */
   --color-fill: #3f6b54;
   --color-fill-dark: #30543f;
@@ -28,24 +29,41 @@
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --radius-sm: 8px;
 }
-/* Dark theme: the same names, new values. Artwork keeps its own colours. */
+/* Dark theme: see-through cards over near-black navy. Artwork keeps its own colours. */
 :root.dark {
   color-scheme: dark;
   --color-base: #0a0a1a;
-  --color-sheet: #141e19;
-  --color-raised: #1b2821;
+  --color-sheet: rgb(15 23 19 / 0.55);
+  --color-raised: rgb(255 255 255 / 0.05);
+  --color-bar: #0d1418;
   --color-ink: #f1f5f2;
   --color-muted: #b3bdb6;
-  --color-line: #2c3b33;
+  --color-line: rgb(134 182 150 / 0.17);
   --color-accent: #86b696;
   --color-accent-dark: #a9d0b5;
-  --color-tint: #1c2a23;
+  --color-tint: rgb(255 255 255 / 0.045);
   --color-edge: #74877b;
   --color-good: #86b696;
   --color-warn: #eab765;
   --color-danger: #ff9c8f;
   --color-notice-dark: #e8b98a;
   --color-chart: #6fa37a;
+}
+/* Soft glows that stay put behind the see-through cards as the page scrolls. */
+:root.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52rem 42rem at 0% 12%, rgb(63 107 84 / 0.34), transparent 70%),
+    radial-gradient(46rem 36rem at 96% 0%, rgb(111 163 122 / 0.13), transparent 70%),
+    radial-gradient(44rem 36rem at 60% 82%, rgb(205 138 75 / 0.13), transparent 70%),
+    radial-gradient(44rem 38rem at 4% 104%, rgb(63 107 84 / 0.24), transparent 70%);
+}
+:root.dark option {
+  background: var(--color-bar);
 }
 @layer base {
   html {

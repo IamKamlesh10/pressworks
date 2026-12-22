@@ -101,7 +101,7 @@ export default async function Home() {
             .map((t) => (
               <li
                 key={t.id}
-                className="tile grid h-64 w-72 shrink-0 place-items-center rounded-2xl bg-tint p-9"
+                className="tile grid h-64 w-72 shrink-0 place-items-center rounded-2xl border border-line bg-tint p-9"
               >
                 <TemplateArt t={t} className="max-h-44 w-auto max-w-full" />
               </li>
